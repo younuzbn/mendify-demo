@@ -1,0 +1,6030 @@
+{
+ "1440": {
+  "blockNode": "9520:7633",
+  "block": {
+   "w": 1440,
+   "h": 1216
+  },
+  "helix": {
+   "node": "9520:7634",
+   "x": 0,
+   "y": -104,
+   "w": 1440,
+   "h": 1280,
+   "transform": "rotateX(-10deg) rotateZ(-6deg)",
+   "transformStyle": "preserve-3d"
+  },
+  "perspective": "2000px",
+  "perspectiveOn": "block (05 Latest root)",
+  "slotCount": 36,
+  "formula": {
+   "top": "1017 - 22*(n-1)",
+   "rotateY": "-140 + 40*(n-1) deg",
+   "translateZ": 400,
+   "left": "600 (w240) / 610 (w220); centred x=720"
+  },
+  "cardCommon": {
+   "radius": 4,
+   "backfaceHidden": true,
+   "overflow": "clip",
+   "textPad": 20,
+   "tagPos": [
+    16,
+    16
+   ],
+   "tagPad": [
+    8,
+    4
+   ]
+  },
+  "slots": [
+   {
+    "n": 1,
+    "name": "Slot 1",
+    "left": 600,
+    "top": 1017,
+    "w": 240,
+    "h": 176,
+    "rotateY": -140,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 2,
+    "name": "Slot 2",
+    "left": 610,
+    "top": 995,
+    "w": 220,
+    "h": 176,
+    "rotateY": -100,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Type · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "Aa",
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "letter": [
+      20,
+      74
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 86,
+      "line": 86,
+      "tracking": -4.3,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 3,
+    "name": "Slot 3",
+    "left": 600,
+    "top": 973,
+    "w": 240,
+    "h": 176,
+    "rotateY": -60,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 4,
+    "name": "Slot 4",
+    "left": 600,
+    "top": 951,
+    "w": 240,
+    "h": 176,
+    "rotateY": -20,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Objects · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "A shop that only sells left gloves",
+    "letter": null,
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "title": [
+      20,
+      67,
+      200
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 28,
+      "line": 31,
+      "tracking": -0.28,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-l"
+     }
+    }
+   },
+   {
+    "n": 5,
+    "name": "Slot 5",
+    "left": 610,
+    "top": 929,
+    "w": 220,
+    "h": 176,
+    "rotateY": 20,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Issue · Out loud",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "14",
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "letter": [
+      20,
+      74
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 86,
+      "line": 86,
+      "tracking": -4.3,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 6,
+    "name": "Slot 6",
+    "left": 600,
+    "top": 907,
+    "w": 240,
+    "h": 176,
+    "rotateY": 60,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 7,
+    "name": "Slot 7",
+    "left": 600,
+    "top": 885,
+    "w": 240,
+    "h": 176,
+    "rotateY": 100,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Places · 8 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Notes from a night bus",
+    "letter": null,
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "title": [
+      20,
+      98,
+      200
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 28,
+      "line": 31,
+      "tracking": -0.28,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-l"
+     }
+    }
+   },
+   {
+    "n": 8,
+    "name": "Slot 8",
+    "left": 610,
+    "top": 863,
+    "w": 220,
+    "h": 176,
+    "rotateY": 140,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Music",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Music",
+    "tagTone": "riso-blue",
+    "tagText": "paper",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 9,
+    "name": "Slot 9",
+    "left": 600,
+    "top": 841,
+    "w": 240,
+    "h": 176,
+    "rotateY": 180,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "post",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Music · 7 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "My grandmother’s cassette",
+    "letter": null,
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "title": [
+      20,
+      67,
+      200
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 28,
+      "line": 31,
+      "tracking": -0.28,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-l"
+     }
+    }
+   },
+   {
+    "n": 10,
+    "name": "Slot 10",
+    "left": 600,
+    "top": 819,
+    "w": 240,
+    "h": 176,
+    "rotateY": 220,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Food",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Food",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 11,
+    "name": "Slot 11",
+    "left": 610,
+    "top": 797,
+    "w": 220,
+    "h": 176,
+    "rotateY": 260,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "People · 11 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Lunch with a lighthouse keeper",
+    "letter": null,
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "title": [
+      20,
+      67,
+      180
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 28,
+      "line": 31,
+      "tracking": -0.28,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-l"
+     }
+    }
+   },
+   {
+    "n": 12,
+    "name": "Slot 12",
+    "left": 600,
+    "top": 775,
+    "w": 240,
+    "h": 176,
+    "rotateY": 300,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "ink",
+    "textColor": "paper",
+    "label": "Gutter · Nº 14",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "G",
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "letter": [
+      20,
+      74
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 86,
+      "line": 86,
+      "tracking": -4.3,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 13,
+    "name": "Slot 13",
+    "left": 600,
+    "top": 753,
+    "w": 240,
+    "h": 176,
+    "rotateY": 340,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Style",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Style",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 14,
+    "name": "Slot 14",
+    "left": 610,
+    "top": 731,
+    "w": 220,
+    "h": 176,
+    "rotateY": 380,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "Style · 5 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Ten shirts, one year",
+    "letter": null,
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "title": [
+      20,
+      98,
+      180
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 28,
+      "line": 31,
+      "tracking": -0.28,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-l"
+     }
+    }
+   },
+   {
+    "n": 15,
+    "name": "Slot 15",
+    "left": 600,
+    "top": 709,
+    "w": 240,
+    "h": 176,
+    "rotateY": 420,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 16,
+    "name": "Slot 16",
+    "left": 600,
+    "top": 687,
+    "w": 240,
+    "h": 176,
+    "rotateY": 460,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 17,
+    "name": "Slot 17",
+    "left": 610,
+    "top": 665,
+    "w": 220,
+    "h": 176,
+    "rotateY": 500,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Music",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Music",
+    "tagTone": "riso-blue",
+    "tagText": "paper",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 18,
+    "name": "Slot 18",
+    "left": 600,
+    "top": 643,
+    "w": 240,
+    "h": 176,
+    "rotateY": 540,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 19,
+    "name": "Slot 19",
+    "left": 600,
+    "top": 621,
+    "w": 240,
+    "h": 176,
+    "rotateY": 580,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "ink",
+    "textColor": "paper",
+    "label": "Gutter · Nº 14",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "G",
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "letter": [
+      20,
+      74
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 86,
+      "line": 86,
+      "tracking": -4.3,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 20,
+    "name": "Slot 20",
+    "left": 610,
+    "top": 599,
+    "w": 220,
+    "h": 176,
+    "rotateY": 620,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 21,
+    "name": "Slot 21",
+    "left": 600,
+    "top": 577,
+    "w": 240,
+    "h": 176,
+    "rotateY": 660,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 22,
+    "name": "Slot 22",
+    "left": 600,
+    "top": 555,
+    "w": 240,
+    "h": 176,
+    "rotateY": 700,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Type · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "Aa",
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "letter": [
+      20,
+      74
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 86,
+      "line": 86,
+      "tracking": -4.3,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 23,
+    "name": "Slot 23",
+    "left": 610,
+    "top": 533,
+    "w": 220,
+    "h": 176,
+    "rotateY": 740,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 24,
+    "name": "Slot 24",
+    "left": 600,
+    "top": 511,
+    "w": 240,
+    "h": 176,
+    "rotateY": 780,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Objects · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "A shop that only sells left gloves",
+    "letter": null,
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "title": [
+      20,
+      67,
+      200
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 28,
+      "line": 31,
+      "tracking": -0.28,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-l"
+     }
+    }
+   },
+   {
+    "n": 25,
+    "name": "Slot 25",
+    "left": 600,
+    "top": 489,
+    "w": 240,
+    "h": 176,
+    "rotateY": 820,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Issue · Out loud",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "14",
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "letter": [
+      20,
+      74
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 86,
+      "line": 86,
+      "tracking": -4.3,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 26,
+    "name": "Slot 26",
+    "left": 610,
+    "top": 467,
+    "w": 220,
+    "h": 176,
+    "rotateY": 860,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 27,
+    "name": "Slot 27",
+    "left": 600,
+    "top": 445,
+    "w": 240,
+    "h": 176,
+    "rotateY": 900,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Places · 8 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Notes from a night bus",
+    "letter": null,
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "title": [
+      20,
+      98,
+      200
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 28,
+      "line": 31,
+      "tracking": -0.28,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-l"
+     }
+    }
+   },
+   {
+    "n": 28,
+    "name": "Slot 28",
+    "left": 600,
+    "top": 423,
+    "w": 240,
+    "h": 176,
+    "rotateY": 940,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Music",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Music",
+    "tagTone": "riso-blue",
+    "tagText": "paper",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 29,
+    "name": "Slot 29",
+    "left": 610,
+    "top": 401,
+    "w": 220,
+    "h": 176,
+    "rotateY": 980,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "post",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Music · 7 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "My grandmother’s cassette",
+    "letter": null,
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "title": [
+      20,
+      67,
+      180
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 28,
+      "line": 31,
+      "tracking": -0.28,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-l"
+     }
+    }
+   },
+   {
+    "n": 30,
+    "name": "Slot 30",
+    "left": 600,
+    "top": 379,
+    "w": 240,
+    "h": 176,
+    "rotateY": 1020,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Food",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Food",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 31,
+    "name": "Slot 31",
+    "left": 600,
+    "top": 357,
+    "w": 240,
+    "h": 176,
+    "rotateY": 1060,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "People · 11 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Lunch with a lighthouse keeper",
+    "letter": null,
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "title": [
+      20,
+      67,
+      200
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 28,
+      "line": 31,
+      "tracking": -0.28,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-l"
+     }
+    }
+   },
+   {
+    "n": 32,
+    "name": "Slot 32",
+    "left": 610,
+    "top": 335,
+    "w": 220,
+    "h": 176,
+    "rotateY": 1100,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "ink",
+    "textColor": "paper",
+    "label": "Gutter · Nº 14",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "G",
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "letter": [
+      20,
+      74
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 86,
+      "line": 86,
+      "tracking": -4.3,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 33,
+    "name": "Slot 33",
+    "left": 600,
+    "top": 313,
+    "w": 240,
+    "h": 176,
+    "rotateY": 1140,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Style",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Style",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 34,
+    "name": "Slot 34",
+    "left": 600,
+    "top": 291,
+    "w": 240,
+    "h": 176,
+    "rotateY": 1180,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "Style · 5 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Ten shirts, one year",
+    "letter": null,
+    "textPos": {
+     "label": [
+      20,
+      20
+     ],
+     "title": [
+      20,
+      98,
+      200
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 28,
+      "line": 31,
+      "tracking": -0.28,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-l"
+     }
+    }
+   },
+   {
+    "n": 35,
+    "name": "Slot 35",
+    "left": 610,
+    "top": 269,
+    "w": 220,
+    "h": 176,
+    "rotateY": 1220,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 36,
+    "name": "Slot 36",
+    "left": 600,
+    "top": 247,
+    "w": 240,
+    "h": 176,
+    "rotateY": 1260,
+    "translateZ": 400,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   }
+  ]
+ },
+ "1024": {
+  "blockNode": "9602:8275",
+  "block": {
+   "w": 1024,
+   "h": 1237
+  },
+  "helix": {
+   "node": "9602:8276",
+   "x": 0,
+   "y": 0,
+   "w": 1024,
+   "h": 1237,
+   "transform": "rotateX(-10deg) rotateZ(-6deg)",
+   "transformStyle": "preserve-3d"
+  },
+  "perspective": "2000px",
+  "perspectiveOn": "block (05 Latest root)",
+  "slotCount": 36,
+  "formula": {
+   "top": "835 - 18*(n-1)",
+   "rotateY": "-140 + 40*(n-1) deg",
+   "translateZ": 320,
+   "left": 412
+  },
+  "cardCommon": {
+   "radius": 4,
+   "backfaceHidden": true,
+   "overflow": "clip",
+   "textPad": 16,
+   "tagPos": [
+    16,
+    16
+   ],
+   "tagPad": [
+    8,
+    4
+   ]
+  },
+  "slots": [
+   {
+    "n": 1,
+    "name": "Slot 1",
+    "left": 412,
+    "top": 835,
+    "w": 200,
+    "h": 140,
+    "rotateY": -140,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 2,
+    "name": "Slot 2",
+    "left": 412,
+    "top": 817,
+    "w": 200,
+    "h": 140,
+    "rotateY": -100,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Type · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "Aa",
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "letter": [
+      16,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 64,
+      "line": 64,
+      "tracking": -3.2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 3,
+    "name": "Slot 3",
+    "left": 412,
+    "top": 799,
+    "w": 200,
+    "h": 140,
+    "rotateY": -60,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 4,
+    "name": "Slot 4",
+    "left": 412,
+    "top": 781,
+    "w": 200,
+    "h": 140,
+    "rotateY": -20,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Objects · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "A shop that only sells left gloves",
+    "letter": null,
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "title": [
+      16,
+      72,
+      168
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 22,
+      "line": 26,
+      "tracking": -0.22,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 5,
+    "name": "Slot 5",
+    "left": 412,
+    "top": 763,
+    "w": 200,
+    "h": 140,
+    "rotateY": 20,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Issue · Out loud",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "14",
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "letter": [
+      16,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 64,
+      "line": 64,
+      "tracking": -3.2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 6,
+    "name": "Slot 6",
+    "left": 412,
+    "top": 745,
+    "w": 200,
+    "h": 140,
+    "rotateY": 60,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 7,
+    "name": "Slot 7",
+    "left": 412,
+    "top": 727,
+    "w": 200,
+    "h": 140,
+    "rotateY": 100,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Places · 8 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Notes from a night bus",
+    "letter": null,
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "title": [
+      16,
+      72,
+      168
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 22,
+      "line": 26,
+      "tracking": -0.22,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 8,
+    "name": "Slot 8",
+    "left": 412,
+    "top": 709,
+    "w": 200,
+    "h": 140,
+    "rotateY": 140,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Music",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Music",
+    "tagTone": "riso-blue",
+    "tagText": "paper",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 9,
+    "name": "Slot 9",
+    "left": 412,
+    "top": 691,
+    "w": 200,
+    "h": 140,
+    "rotateY": 180,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "post",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Music · 7 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "My grandmother’s cassette",
+    "letter": null,
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "title": [
+      16,
+      46,
+      168
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 22,
+      "line": 26,
+      "tracking": -0.22,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 10,
+    "name": "Slot 10",
+    "left": 412,
+    "top": 673,
+    "w": 200,
+    "h": 140,
+    "rotateY": 220,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Food",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Food",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 11,
+    "name": "Slot 11",
+    "left": 412,
+    "top": 655,
+    "w": 200,
+    "h": 140,
+    "rotateY": 260,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "People · 11 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Lunch with a lighthouse keeper",
+    "letter": null,
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "title": [
+      16,
+      46,
+      168
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 22,
+      "line": 26,
+      "tracking": -0.22,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 12,
+    "name": "Slot 12",
+    "left": 412,
+    "top": 637,
+    "w": 200,
+    "h": 140,
+    "rotateY": 300,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "ink",
+    "textColor": "paper",
+    "label": "Gutter · Nº 14",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "G",
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "letter": [
+      16,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 64,
+      "line": 64,
+      "tracking": -3.2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 13,
+    "name": "Slot 13",
+    "left": 412,
+    "top": 619,
+    "w": 200,
+    "h": 140,
+    "rotateY": 340,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Style",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Style",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 14,
+    "name": "Slot 14",
+    "left": 412,
+    "top": 601,
+    "w": 200,
+    "h": 140,
+    "rotateY": 380,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "Style · 5 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Ten shirts, one year",
+    "letter": null,
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "title": [
+      16,
+      72,
+      168
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 22,
+      "line": 26,
+      "tracking": -0.22,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 15,
+    "name": "Slot 15",
+    "left": 412,
+    "top": 583,
+    "w": 200,
+    "h": 140,
+    "rotateY": 420,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 16,
+    "name": "Slot 16",
+    "left": 412,
+    "top": 565,
+    "w": 200,
+    "h": 140,
+    "rotateY": 460,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 17,
+    "name": "Slot 17",
+    "left": 412,
+    "top": 547,
+    "w": 200,
+    "h": 140,
+    "rotateY": 500,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Music",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Music",
+    "tagTone": "riso-blue",
+    "tagText": "paper",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 18,
+    "name": "Slot 18",
+    "left": 412,
+    "top": 529,
+    "w": 200,
+    "h": 140,
+    "rotateY": 540,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 19,
+    "name": "Slot 19",
+    "left": 412,
+    "top": 511,
+    "w": 200,
+    "h": 140,
+    "rotateY": 580,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "ink",
+    "textColor": "paper",
+    "label": "Gutter · Nº 14",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "G",
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "letter": [
+      16,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 64,
+      "line": 64,
+      "tracking": -3.2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 20,
+    "name": "Slot 20",
+    "left": 412,
+    "top": 493,
+    "w": 200,
+    "h": 140,
+    "rotateY": 620,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 21,
+    "name": "Slot 21",
+    "left": 412,
+    "top": 475,
+    "w": 200,
+    "h": 140,
+    "rotateY": 660,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 22,
+    "name": "Slot 22",
+    "left": 412,
+    "top": 457,
+    "w": 200,
+    "h": 140,
+    "rotateY": 700,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Type · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "Aa",
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "letter": [
+      16,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 64,
+      "line": 64,
+      "tracking": -3.2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 23,
+    "name": "Slot 23",
+    "left": 412,
+    "top": 439,
+    "w": 200,
+    "h": 140,
+    "rotateY": 740,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 24,
+    "name": "Slot 24",
+    "left": 412,
+    "top": 421,
+    "w": 200,
+    "h": 140,
+    "rotateY": 780,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Objects · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "A shop that only sells left gloves",
+    "letter": null,
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "title": [
+      16,
+      72,
+      168
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 22,
+      "line": 26,
+      "tracking": -0.22,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 25,
+    "name": "Slot 25",
+    "left": 412,
+    "top": 403,
+    "w": 200,
+    "h": 140,
+    "rotateY": 820,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Issue · Out loud",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "14",
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "letter": [
+      16,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 64,
+      "line": 64,
+      "tracking": -3.2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 26,
+    "name": "Slot 26",
+    "left": 412,
+    "top": 385,
+    "w": 200,
+    "h": 140,
+    "rotateY": 860,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 27,
+    "name": "Slot 27",
+    "left": 412,
+    "top": 367,
+    "w": 200,
+    "h": 140,
+    "rotateY": 900,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Places · 8 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Notes from a night bus",
+    "letter": null,
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "title": [
+      16,
+      72,
+      168
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 22,
+      "line": 26,
+      "tracking": -0.22,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 28,
+    "name": "Slot 28",
+    "left": 412,
+    "top": 349,
+    "w": 200,
+    "h": 140,
+    "rotateY": 940,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Music",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Music",
+    "tagTone": "riso-blue",
+    "tagText": "paper",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 29,
+    "name": "Slot 29",
+    "left": 412,
+    "top": 331,
+    "w": 200,
+    "h": 140,
+    "rotateY": 980,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "post",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Music · 7 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "My grandmother’s cassette",
+    "letter": null,
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "title": [
+      16,
+      46,
+      168
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 22,
+      "line": 26,
+      "tracking": -0.22,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 30,
+    "name": "Slot 30",
+    "left": 412,
+    "top": 313,
+    "w": 200,
+    "h": 140,
+    "rotateY": 1020,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Food",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Food",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 31,
+    "name": "Slot 31",
+    "left": 412,
+    "top": 295,
+    "w": 200,
+    "h": 140,
+    "rotateY": 1060,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "People · 11 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Lunch with a lighthouse keeper",
+    "letter": null,
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "title": [
+      16,
+      46,
+      168
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 22,
+      "line": 26,
+      "tracking": -0.22,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 32,
+    "name": "Slot 32",
+    "left": 412,
+    "top": 277,
+    "w": 200,
+    "h": 140,
+    "rotateY": 1100,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "ink",
+    "textColor": "paper",
+    "label": "Gutter · Nº 14",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "G",
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "letter": [
+      16,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 64,
+      "line": 64,
+      "tracking": -3.2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 33,
+    "name": "Slot 33",
+    "left": 412,
+    "top": 259,
+    "w": 200,
+    "h": 140,
+    "rotateY": 1140,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Style",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Style",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 34,
+    "name": "Slot 34",
+    "left": 412,
+    "top": 241,
+    "w": 200,
+    "h": 140,
+    "rotateY": 1180,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "Style · 5 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Ten shirts, one year",
+    "letter": null,
+    "textPos": {
+     "label": [
+      16,
+      16
+     ],
+     "title": [
+      16,
+      72,
+      168
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 22,
+      "line": 26,
+      "tracking": -0.22,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 35,
+    "name": "Slot 35",
+    "left": 412,
+    "top": 223,
+    "w": 200,
+    "h": 140,
+    "rotateY": 1220,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 36,
+    "name": "Slot 36",
+    "left": 412,
+    "top": 205,
+    "w": 200,
+    "h": 140,
+    "rotateY": 1260,
+    "translateZ": 320,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     16,
+     16
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   }
+  ]
+ },
+ "768": {
+  "blockNode": "9604:7897",
+  "block": {
+   "w": 768,
+   "h": 1132
+  },
+  "helix": {
+   "node": "9604:7898",
+   "x": 0,
+   "y": 0,
+   "w": 768,
+   "h": 1132,
+   "transform": "rotateX(-10deg) rotateZ(-6deg)",
+   "transformStyle": "preserve-3d"
+  },
+  "perspective": "2000px",
+  "perspectiveOn": "block (05 Latest root)",
+  "slotCount": 36,
+  "formula": {
+   "top": "785 - 16*(n-1)",
+   "rotateY": "-140 + 40*(n-1) deg",
+   "translateZ": 280,
+   "left": 296
+  },
+  "cardCommon": {
+   "radius": 4,
+   "backfaceHidden": true,
+   "overflow": "clip",
+   "textPad": 12,
+   "tagPos": [
+    12,
+    12
+   ],
+   "tagPad": [
+    8,
+    4
+   ]
+  },
+  "slots": [
+   {
+    "n": 1,
+    "name": "Slot 1",
+    "left": 296,
+    "top": 785,
+    "w": 176,
+    "h": 128,
+    "rotateY": -140,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 2,
+    "name": "Slot 2",
+    "left": 296,
+    "top": 769,
+    "w": 176,
+    "h": 128,
+    "rotateY": -100,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Type · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "Aa",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 56,
+      "line": 56,
+      "tracking": -2.8,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 3,
+    "name": "Slot 3",
+    "left": 296,
+    "top": 753,
+    "w": 176,
+    "h": 128,
+    "rotateY": -60,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 4,
+    "name": "Slot 4",
+    "left": 296,
+    "top": 737,
+    "w": 176,
+    "h": 128,
+    "rotateY": -20,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Objects · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "A shop that only sells left gloves",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "title": [
+      12,
+      68,
+      152
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 20,
+      "line": 24,
+      "tracking": -0.2,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 5,
+    "name": "Slot 5",
+    "left": 296,
+    "top": 721,
+    "w": 176,
+    "h": 128,
+    "rotateY": 20,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Issue · Out loud",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "14",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 56,
+      "line": 56,
+      "tracking": -2.8,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 6,
+    "name": "Slot 6",
+    "left": 296,
+    "top": 705,
+    "w": 176,
+    "h": 128,
+    "rotateY": 60,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 7,
+    "name": "Slot 7",
+    "left": 296,
+    "top": 689,
+    "w": 176,
+    "h": 128,
+    "rotateY": 100,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Places · 8 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Notes from a night bus",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "title": [
+      12,
+      68,
+      152
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 20,
+      "line": 24,
+      "tracking": -0.2,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 8,
+    "name": "Slot 8",
+    "left": 296,
+    "top": 673,
+    "w": 176,
+    "h": 128,
+    "rotateY": 140,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Music",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Music",
+    "tagTone": "riso-blue",
+    "tagText": "paper",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 9,
+    "name": "Slot 9",
+    "left": 296,
+    "top": 657,
+    "w": 176,
+    "h": 128,
+    "rotateY": 180,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "post",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Music · 7 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "My grandmother’s cassette",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "title": [
+      12,
+      44,
+      152
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 20,
+      "line": 24,
+      "tracking": -0.2,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 10,
+    "name": "Slot 10",
+    "left": 296,
+    "top": 641,
+    "w": 176,
+    "h": 128,
+    "rotateY": 220,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Food",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Food",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 11,
+    "name": "Slot 11",
+    "left": 296,
+    "top": 625,
+    "w": 176,
+    "h": 128,
+    "rotateY": 260,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "People · 11 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Lunch with a lighthouse keeper",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "title": [
+      12,
+      44,
+      152
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 20,
+      "line": 24,
+      "tracking": -0.2,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 12,
+    "name": "Slot 12",
+    "left": 296,
+    "top": 609,
+    "w": 176,
+    "h": 128,
+    "rotateY": 300,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "ink",
+    "textColor": "paper",
+    "label": "Gutter · Nº 14",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "G",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 56,
+      "line": 56,
+      "tracking": -2.8,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 13,
+    "name": "Slot 13",
+    "left": 296,
+    "top": 593,
+    "w": 176,
+    "h": 128,
+    "rotateY": 340,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Style",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Style",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 14,
+    "name": "Slot 14",
+    "left": 296,
+    "top": 577,
+    "w": 176,
+    "h": 128,
+    "rotateY": 380,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "Style · 5 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Ten shirts, one year",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "title": [
+      12,
+      68,
+      152
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 20,
+      "line": 24,
+      "tracking": -0.2,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 15,
+    "name": "Slot 15",
+    "left": 296,
+    "top": 561,
+    "w": 176,
+    "h": 128,
+    "rotateY": 420,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 16,
+    "name": "Slot 16",
+    "left": 296,
+    "top": 545,
+    "w": 176,
+    "h": 128,
+    "rotateY": 460,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 17,
+    "name": "Slot 17",
+    "left": 296,
+    "top": 529,
+    "w": 176,
+    "h": 128,
+    "rotateY": 500,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Music",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Music",
+    "tagTone": "riso-blue",
+    "tagText": "paper",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 18,
+    "name": "Slot 18",
+    "left": 296,
+    "top": 513,
+    "w": 176,
+    "h": 128,
+    "rotateY": 540,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 19,
+    "name": "Slot 19",
+    "left": 296,
+    "top": 497,
+    "w": 176,
+    "h": 128,
+    "rotateY": 580,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "ink",
+    "textColor": "paper",
+    "label": "Gutter · Nº 14",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "G",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 56,
+      "line": 56,
+      "tracking": -2.8,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 20,
+    "name": "Slot 20",
+    "left": 296,
+    "top": 481,
+    "w": 176,
+    "h": 128,
+    "rotateY": 620,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 21,
+    "name": "Slot 21",
+    "left": 296,
+    "top": 465,
+    "w": 176,
+    "h": 128,
+    "rotateY": 660,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 22,
+    "name": "Slot 22",
+    "left": 296,
+    "top": 449,
+    "w": 176,
+    "h": 128,
+    "rotateY": 700,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Type · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "Aa",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 56,
+      "line": 56,
+      "tracking": -2.8,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 23,
+    "name": "Slot 23",
+    "left": 296,
+    "top": 433,
+    "w": 176,
+    "h": 128,
+    "rotateY": 740,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 24,
+    "name": "Slot 24",
+    "left": 296,
+    "top": 417,
+    "w": 176,
+    "h": 128,
+    "rotateY": 780,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Objects · 6 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "A shop that only sells left gloves",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "title": [
+      12,
+      68,
+      152
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 20,
+      "line": 24,
+      "tracking": -0.2,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 25,
+    "name": "Slot 25",
+    "left": 296,
+    "top": 401,
+    "w": 176,
+    "h": 128,
+    "rotateY": 820,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Issue · Out loud",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "14",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 56,
+      "line": 56,
+      "tracking": -2.8,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 26,
+    "name": "Slot 26",
+    "left": 296,
+    "top": 385,
+    "w": 176,
+    "h": 128,
+    "rotateY": 860,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 27,
+    "name": "Slot 27",
+    "left": 296,
+    "top": 369,
+    "w": 176,
+    "h": 128,
+    "rotateY": 900,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Places · 8 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Notes from a night bus",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "title": [
+      12,
+      68,
+      152
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 20,
+      "line": 24,
+      "tracking": -0.2,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 28,
+    "name": "Slot 28",
+    "left": 296,
+    "top": 353,
+    "w": 176,
+    "h": 128,
+    "rotateY": 940,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Music",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Music",
+    "tagTone": "riso-blue",
+    "tagText": "paper",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 29,
+    "name": "Slot 29",
+    "left": 296,
+    "top": 337,
+    "w": 176,
+    "h": 128,
+    "rotateY": 980,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "post",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Music · 7 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "My grandmother’s cassette",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "title": [
+      12,
+      44,
+      152
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 20,
+      "line": 24,
+      "tracking": -0.2,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 30,
+    "name": "Slot 30",
+    "left": 296,
+    "top": 321,
+    "w": 176,
+    "h": 128,
+    "rotateY": 1020,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Food",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Food",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 31,
+    "name": "Slot 31",
+    "left": 296,
+    "top": 305,
+    "w": 176,
+    "h": 128,
+    "rotateY": 1060,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "People · 11 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Lunch with a lighthouse keeper",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "title": [
+      12,
+      44,
+      152
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 20,
+      "line": 24,
+      "tracking": -0.2,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 32,
+    "name": "Slot 32",
+    "left": 296,
+    "top": 289,
+    "w": 176,
+    "h": 128,
+    "rotateY": 1100,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "ink",
+    "textColor": "paper",
+    "label": "Gutter · Nº 14",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "G",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      60
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 56,
+      "line": 56,
+      "tracking": -2.8,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 33,
+    "name": "Slot 33",
+    "left": 296,
+    "top": 273,
+    "w": 176,
+    "h": 128,
+    "rotateY": 1140,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Style",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Style",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 34,
+    "name": "Slot 34",
+    "left": 296,
+    "top": 257,
+    "w": 176,
+    "h": 128,
+    "rotateY": 1180,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "Style · 5 min",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": "Ten shirts, one year",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "title": [
+      12,
+      68,
+      152
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "title": {
+      "size": 20,
+      "line": 24,
+      "tracking": -0.2,
+      "weight": 500,
+      "family": "Schibsted Grotesk",
+      "token": "title-m"
+     }
+    }
+   },
+   {
+    "n": 35,
+    "name": "Slot 35",
+    "left": 296,
+    "top": 241,
+    "w": 176,
+    "h": 128,
+    "rotateY": 1220,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 36,
+    "name": "Slot 36",
+    "left": 296,
+    "top": 225,
+    "w": 176,
+    "h": 128,
+    "rotateY": 1260,
+    "translateZ": 280,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   }
+  ]
+ },
+ "390": {
+  "blockNode": "9605:7915",
+  "block": {
+   "w": 390,
+   "h": 890
+  },
+  "helix": {
+   "node": "9605:7916",
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 890,
+   "transform": "rotateX(-10deg) rotateZ(-6deg)",
+   "transformStyle": "preserve-3d"
+  },
+  "perspective": "2000px",
+  "perspectiveOn": "block (05 Latest root)",
+  "slotCount": 24,
+  "formula": {
+   "top": "620 - 18*(n-1)",
+   "rotateY": "-140 + 60*(n-1) deg",
+   "translateZ": 140,
+   "left": 130
+  },
+  "cardCommon": {
+   "radius": 4,
+   "backfaceHidden": true,
+   "overflow": "clip",
+   "textPad": 12,
+   "tagPos": [
+    12,
+    12
+   ],
+   "tagPad": [
+    8,
+    4
+   ]
+  },
+  "slots": [
+   {
+    "n": 1,
+    "name": "Slot 1",
+    "left": 130,
+    "top": 620,
+    "w": 130,
+    "h": 96,
+    "rotateY": -140,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 2,
+    "name": "Slot 2",
+    "left": 130,
+    "top": 602,
+    "w": 130,
+    "h": 96,
+    "rotateY": -80,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Type",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "Aa",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      44
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 40,
+      "line": 40,
+      "tracking": -2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 3,
+    "name": "Slot 3",
+    "left": 130,
+    "top": 584,
+    "w": 130,
+    "h": 96,
+    "rotateY": -20,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 4,
+    "name": "Slot 4",
+    "left": 130,
+    "top": 566,
+    "w": 130,
+    "h": 96,
+    "rotateY": 40,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Objects",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "titleHidden": "A shop that only sells left gloves",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 5,
+    "name": "Slot 5",
+    "left": 130,
+    "top": 548,
+    "w": 130,
+    "h": 96,
+    "rotateY": 100,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Issue",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "14",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      44
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 40,
+      "line": 40,
+      "tracking": -2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 6,
+    "name": "Slot 6",
+    "left": 130,
+    "top": 530,
+    "w": 130,
+    "h": 96,
+    "rotateY": 160,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 7,
+    "name": "Slot 7",
+    "left": 130,
+    "top": 512,
+    "w": 130,
+    "h": 96,
+    "rotateY": 220,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Places",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "titleHidden": "Notes from a night bus",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 8,
+    "name": "Slot 8",
+    "left": 130,
+    "top": 494,
+    "w": 130,
+    "h": 96,
+    "rotateY": 280,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Music",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Music",
+    "tagTone": "riso-blue",
+    "tagText": "paper",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 9,
+    "name": "Slot 9",
+    "left": 130,
+    "top": 476,
+    "w": 130,
+    "h": 96,
+    "rotateY": 340,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "post",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Music",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "titleHidden": "My grandmother’s cassette",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 10,
+    "name": "Slot 10",
+    "left": 130,
+    "top": 458,
+    "w": 130,
+    "h": 96,
+    "rotateY": 400,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Food",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Food",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 11,
+    "name": "Slot 11",
+    "left": 130,
+    "top": 440,
+    "w": 130,
+    "h": 96,
+    "rotateY": 460,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "People",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "titleHidden": "Lunch with a lighthouse keeper",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 12,
+    "name": "Slot 12",
+    "left": 130,
+    "top": 422,
+    "w": 130,
+    "h": 96,
+    "rotateY": 520,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "ink",
+    "textColor": "paper",
+    "label": "Gutter",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "G",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      44
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 40,
+      "line": 40,
+      "tracking": -2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 13,
+    "name": "Slot 13",
+    "left": 130,
+    "top": 404,
+    "w": 130,
+    "h": 96,
+    "rotateY": 580,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Style",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Style",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 14,
+    "name": "Slot 14",
+    "left": 130,
+    "top": 386,
+    "w": 130,
+    "h": 96,
+    "rotateY": 640,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "post",
+    "fill": "pink",
+    "textColor": "ink",
+    "label": "Style",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "titleHidden": "Ten shirts, one year",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 15,
+    "name": "Slot 15",
+    "left": 130,
+    "top": 368,
+    "w": 130,
+    "h": 96,
+    "rotateY": 700,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "People",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "People",
+    "tagTone": "pink",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 16,
+    "name": "Slot 16",
+    "left": 130,
+    "top": 350,
+    "w": 130,
+    "h": 96,
+    "rotateY": 760,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 17,
+    "name": "Slot 17",
+    "left": 130,
+    "top": 332,
+    "w": 130,
+    "h": 96,
+    "rotateY": 820,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Music",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Music",
+    "tagTone": "riso-blue",
+    "tagText": "paper",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 18,
+    "name": "Slot 18",
+    "left": 130,
+    "top": 314,
+    "w": 130,
+    "h": 96,
+    "rotateY": 880,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 19,
+    "name": "Slot 19",
+    "left": 130,
+    "top": 296,
+    "w": 130,
+    "h": 96,
+    "rotateY": 940,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "ink",
+    "textColor": "paper",
+    "label": "Gutter",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "G",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      44
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 40,
+      "line": 40,
+      "tracking": -2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 20,
+    "name": "Slot 20",
+    "left": 130,
+    "top": 278,
+    "w": 130,
+    "h": 96,
+    "rotateY": 1000,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 21,
+    "name": "Slot 21",
+    "left": 130,
+    "top": 260,
+    "w": 130,
+    "h": 96,
+    "rotateY": 1060,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Objects",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Objects",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 22,
+    "name": "Slot 22",
+    "left": 130,
+    "top": 242,
+    "w": 130,
+    "h": 96,
+    "rotateY": 1120,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "letter",
+    "fill": "riso-blue",
+    "textColor": "paper",
+    "label": "Type",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "letter": "Aa",
+    "textPos": {
+     "label": [
+      12,
+      12
+     ],
+     "letter": [
+      12,
+      44
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     },
+     "letter": {
+      "size": 40,
+      "line": 40,
+      "tracking": -2,
+      "weight": 600,
+      "family": "Schibsted Grotesk",
+      "token": "h1"
+     }
+    }
+   },
+   {
+    "n": 23,
+    "name": "Slot 23",
+    "left": 130,
+    "top": 224,
+    "w": 130,
+    "h": 96,
+    "rotateY": 1180,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "photo",
+    "fill": null,
+    "photo": "Places",
+    "label": null,
+    "title": null,
+    "letter": null,
+    "tag": "Places",
+    "tagTone": "tomato",
+    "tagText": "ink",
+    "tagPad": [
+     8,
+     4
+    ],
+    "tagPos": [
+     12,
+     12
+    ],
+    "textPos": null,
+    "fonts": {
+     "tag": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   },
+   {
+    "n": 24,
+    "name": "Slot 24",
+    "left": 130,
+    "top": 206,
+    "w": 130,
+    "h": 96,
+    "rotateY": 1240,
+    "translateZ": 140,
+    "radius": 4,
+    "kind": "post",
+    "fill": "tomato",
+    "textColor": "ink",
+    "label": "Objects",
+    "tag": null,
+    "tagTone": null,
+    "tagPad": null,
+    "tagPos": null,
+    "title": null,
+    "titleHidden": "A shop that only sells left gloves",
+    "letter": null,
+    "textPos": {
+     "label": [
+      12,
+      12
+     ]
+    },
+    "fonts": {
+     "label": {
+      "size": 14,
+      "line": 21,
+      "tracking": 0.56,
+      "weight": 500,
+      "family": "Red Hat Mono",
+      "token": "label",
+      "transform": "uppercase"
+     }
+    }
+   }
+  ]
+ }
+}
