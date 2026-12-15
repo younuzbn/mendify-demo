@@ -1,0 +1,59 @@
+/* 📖 Docs: obsidian/frontend/home-blocks.md → "Mimo story"
+   Block tokens for the Mimo story (hero, name, meet, mission) — ADR-0033.
+   Colours from the Mendify brand book (2026, v1.0): plum, rose, honey, cream. */
+
+/* TIER 1 — primitives */
+:root {
+  --raw-color-mimo-plum: #61467d;
+  --raw-color-mimo-plum-soft: #7e6896;
+  --raw-color-mimo-lavender: #d2c3e3;
+  --raw-color-mimo-mist: #ede6f3;
+  --raw-color-mimo-rose: #e4a5c6;
+  --raw-color-mimo-honey: #fcd789;
+  --raw-color-mimo-honey-soft: #fbebc7;
+  --raw-color-mimo-cream: #f8f5f2;
+  --raw-color-mimo-blush: #f6efee;
+  --raw-color-mimo-copy: #5b5562;
+  --raw-filter-mimo-float: 0 30px 30px rgb(97 70 125 / 0.18);
+  --raw-shadow-mimo-tag: 0 18px 40px -24px rgb(97 70 125 / 0.45);
+
+  /* The joined “Mendify” word, per frame 1440 · 1024 · 768 · 390. */
+  --raw-type-mimo-word-size-1440: 232;
+  --raw-type-mimo-word-size-1024: 176;
+  --raw-type-mimo-word-size-768: 136;
+  --raw-type-mimo-word-size-390: 76;
+  /* The flying Mimo on the first screen. */
+  --raw-space-mimo-hero-1440: 400;
+  --raw-space-mimo-hero-1024: 320;
+  --raw-space-mimo-hero-768: 300;
+  --raw-space-mimo-hero-390: 190;
+}
+
+/* TIER 2 — semantic roles */
+:root {
+  --mimo-ground: var(--raw-color-mimo-cream);
+  --mimo-ground-warm: var(--raw-color-mimo-blush);
+  --mimo-ink: var(--raw-color-mimo-plum);
+  --mimo-ink-soft: var(--raw-color-mimo-plum-soft);
+  --mimo-accent: var(--raw-color-mimo-rose);
+  --mimo-glow: var(--raw-color-mimo-honey);
+  --mimo-glow-soft: var(--raw-color-mimo-honey-soft);
+  --mimo-haze: var(--raw-color-mimo-lavender);
+  --mimo-mist: var(--raw-color-mimo-mist);
+  --mimo-copy: var(--raw-color-mimo-copy);
+  --mimo-float: var(--raw-filter-mimo-float);
+  --mimo-tag-shadow: var(--raw-shadow-mimo-tag);
+  --mimo-word-size: calc(var(--raw-type-mimo-word-size-390) * var(--raw-w390) + var(--raw-type-mimo-word-size-768) * var(--raw-w768) + var(--raw-type-mimo-word-size-1024) * var(--raw-w1024) + var(--raw-type-mimo-word-size-1440) * var(--raw-w1440));
+  --mimo-hero: calc(var(--raw-space-mimo-hero-390) * var(--raw-w390) + var(--raw-space-mimo-hero-768) * var(--raw-w768) + var(--raw-space-mimo-hero-1024) * var(--raw-w1024) + var(--raw-space-mimo-hero-1440) * var(--raw-w1440));
+}
+
+/* TIER 3 — bindings. The colour bindings live in globals.css, after its
+   `--color-*: initial` reset (which would clear them here). */
+@theme inline {
+  --text-mimo-word: var(--mimo-word-size);
+  --spacing-mimo-hero: var(--mimo-hero);
+  --drop-shadow-mimo-float: var(--mimo-float);
+  --shadow-mimo-tag: var(--mimo-tag-shadow);
+  --font-display: var(--font-fraunces);
+  --font-script: var(--font-kaushan);
+}

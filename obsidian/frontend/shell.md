@@ -45,6 +45,21 @@ Figma 1440 9327:7726 · 1024 9621:2 · 768 9614:46 · 390 9614:478.
 - «Fees» links to `#fees` — How it runs carries the fixed fee per stage (there
   is no Fees block).
 
+## Bottom tab bar — `tab-bar.tsx`
+
+Added 2026-12-15 (owner request). Below 769 (`lg`, where the header's links fold into Menu) a fixed bar sits at
+the foot of every page: **Home, Therapist, Assessment, Blog, Sign In** (`shellData.tabs`, each with a 20 px line icon over an 11 px
+`text-caption` label; icon
+key; `tabsLabel` names the `<nav>` “Quick links”). Paper (`bg-tabbar` → `--tabbar-surface`) with a hairline on
+top, 4 rem plus the home-indicator inset (`h-tabbar` → `--tabbar-height` includes `env(safe-area-inset-bottom)`,
+and the bar pads its contents above it). Home is `aria-current="page"` in brand purple; the rest are muted and
+darken on hover (token-timed colour transition). The bar fades out and stops taking taps while the full-screen
+menu is open (`useMenu`). Mounted once in `app/layout.tsx` after the page, with a spacer of the same height
+before it (`lg:hidden`) so the footer's last line is never under the bar. Fixed things at the bottom sit
+above it through `--tabbar-offset` (the bar's height below 769, `--raw-space-none` from 769): the consent card
+uses `bottom-[calc(var(--tabbar-offset)+…)]`. Checked at 375 and 700 (shown) and 1024 (gone); not yet on a
+real iPhone (safe-area inset, Safari's toolbar).
+
 ## Related
 
 [[mobile-menus]] · [[intro]] · [[components/common]]
@@ -52,7 +67,7 @@ Figma 1440 9327:7726 · 1024 9621:2 · 768 9614:46 · 390 9614:478.
 
 ## Mendify header
 
-Paper bar (`bg-background`) with a line under it, once the hill has scrolled away. While `#top` is still on screen the bar is clear and the links are paper, so the sky shows through; opening the menu puts the paper back. The wordmark is `public/logo-wordmark.png` (purple). It sits on its own white panel (`bg-header-logo`, `--header-logo-surface`), from the left edge to `pr-page` past the logo, the full bar height, rounded at the bottom-right corner (`rounded-br-header-logo`, `--header-logo-radius` = 16); at the top-right its edge flares out to the right in a concave curve of the same radius (an `::after` fillet, a radial gradient in `--header-logo-surface`). Over the hill and on the paper bar alike. Desktop links, in order: Find a Therapist, Services, Conditions, Clinics, Blog, Sign in, and a square brand-purple Take Assessment button. They go to the matching pages on mendify.in. Below 1024 the links move into the menu; Take Assessment stays in the bar from 768 up. Scroll-hide is unchanged.
+Paper bar (`bg-background`) with a line under it, once the hill has scrolled away. While `#top` is still on screen the bar is clear and the links are paper, so the sky shows through; opening the menu puts the paper back. The wordmark is `public/logo-wordmark.png` (purple). It sits on its own white panel (`bg-header-logo`, `--header-logo-surface`), from the left edge to `pr-page` past the logo, the full bar height, rounded at the bottom-right corner (`rounded-br-header-logo`, `--header-logo-radius` = 16); at the top-right its edge flares out to the right in a concave curve of the same radius (an `::after` fillet, a radial gradient in `--header-logo-surface`). Over the hill and on the paper bar alike. Desktop links, in order: Find a Therapist, Services, Conditions, Clinics, Blog, Sign in, and a square brand-purple Take Assessment button. They go to the matching pages on mendify.in. Below 1024 the links move into the menu; Take Assessment stays in the bar from 768 up. Scroll-hide is unchanged. Below 769 the menu toggle is a **hamburger icon** (three lines, 24 px, in a 44 px target) that crossfades to an × while the menu is open (opacity, `--duration-fade`); its accessible name is `shellData.menuLabel` / `closeLabel` via `aria-label` (changed 2026-12-15 from the “Menu / Close” text).
 
 ## Header alignment
 

@@ -5,6 +5,74 @@ What the optimization pipeline (`getlayers-pipeline/optimization-pipeline`, sour
 measured, and what must not be undone. Kept current in the same commit as any
 performance-, SEO-, motion- or loading-related change (AGENTS.md). Last updated 2026-12-14.
 
+## 2026-12-15 — Hero: the label and scroll hint are gone
+
+- **What changed:** the first screen lost two small animated lines — the “Mendify · 2026” label (a `MaskLine`, 600 ms delay) and the “scroll gently” hint (a clip-path spring plus a scroll fade); the spring that only drove the hint (`after`) is deleted. Owner request.
+- **Effect:** two fewer animated nodes on the first screen; the LCP candidate (the headline) is unchanged. Not measured.
+- **Invariants:** none added or retired — the headline still enters by mask at full opacity (fix catalog §7).
+
+## 2026-12-15 — Start: the roses video is gone, the mimosa field replaces it
+
+- **What changed:** the Start section's frosted roses (`roses.jpg` 292 KB + the 4K loop `roses.mp4` 4.2 MB, `start/rose-loop.tsx`) are deleted. Its ground is now `start/mimosa-field.tsx`: CSS gradients, two copies of the hero's `burst.webp` (already cached from the first screen), two SVG stems and fronds, one static `blur-lg` per flower, and a looping spring that only moves each flower's wrapper `transform`. Owner request (brand book flower).
+- **Effect:** ~4.5 MB less to download near the page's end and no 4K video decode on phones. Not measured with `yarn qa:*` yet.
+- **Invariants:** the blur sits on a child that never animates; only the parent's transform moves (moving the blurred node itself would re-run the blur every frame). The sway loop reads `useMotionOff()` (`loop: !motionOff`) and pauses off screen (`pause: !live`). **Retired:** “The Start loop is fetched only near the screen” — there is no video any more.
+
+## 2026-12-15 — Bottom tab bar; the consent card moves up
+
+- **What changed:** a fixed bottom tab bar below 769 (`components/shell/tab-bar.tsx`, a small client leaf mounted in the layout) and the consent card's `bottom` now adds `--tabbar-offset`, so it sits above the bar. Owner request.
+- **Cost:** no loop, no image, no font; five inline SVG icons. The consent card is still server-rendered and keeps its size, so it stays the phone's LCP candidate; only its position changed. Not measured — re-run `yarn qa:lh` (phone) before calling it free.
+- **Invariant:** anything fixed at the bottom on phones uses `--tabbar-offset`, or it lands under the bar.
+
+## 2026-12-15 — Expert cards: a moving focus strip on phones
+
+- **What changed:** each compact phone expert card runs a `FocusTicker` (`experts/focus-ticker.tsx`), a copy of the Strip's per-frame pattern: one shared ticker subscription per card, moving only while the card intersects, `translate3d` written only when the rounded value changes, speed × `dt` (no 120 Hz doubling). Owner request.
+- **Cost:** up to eight small transforms per frame while the Experts grid is on a phone screen; no layout per frame. Not measured yet — run `yarn qa:scroll` on the phone profile before calling it free.
+- **Invariant:** the ticker reads `useMotionOff()` and does not start when motion is off (reduced motion, robot form); it then stands and is swipeable. On tablet and desktop the strip is inside the `md:hidden` block but its effect still subscribes to the ticker; the `IntersectionObserver` `visible` gate is what keeps it idle there — do not remove it.
+
+## 2026-12-15 — The Mimo hero's bridge
+
+- **What changed:** the hero headline's scroll exit now ends at 55 % (was 87 %), and a bridge block (kicker, line, script, three facts, a drawn rule) fades and rises in from 55–80 % of the same `useScrub` progress. Owner report: the hero's bottom went empty on scroll.
+- **Cost:** no new loop, image or font; the bridge's opacity and transform are spring interpolations on the existing scrub value (compositor-only properties), and the rule uses `scaleY`. Not measured: no change to load, and no new per-frame layout work.
+- **Invariant:** the headline must be gone before the bridge arrives (`HEADLINE_OUT` ≤ `BRIDGE_IN[0]` in `mimo/hero.tsx`), or the two overlap mid-scroll.
+
+## 2026-12-14 — The Mimo hero is the first screen
+
+The hill (`sections/offline-hill/`) is unmounted, not deleted; `MimoHero`
+(`sections/mimo/hero.tsx`) is `#top`, `data-first-screen` and the only h1. Its
+first image is Mimo (`public/assets/mimo/mimo-fuzzy.webp`, `priority`,
+`fetchPriority="high"`), so the preloader waits on it. Two fonts were added
+in `app/layout.tsx`: Fraunces (variable, SOFT axis) and Kaushan Script, both
+`display: swap`, for the Mimo blocks only. Scroll motion in the five Mimo
+blocks is one `useProgressTrigger` per block on the shared ticker, smoothed
+by a spring (`mimo/motion.ts → useScrub`); pollen drifts with scroll, not on
+a loop; the mission hearts are looping springs gated by `useMotionOff()` and
+paused off screen. Owner request (approved prototype).
+
+**Measured** (`yarn qa:lh --ab`, interleaved 5 runs each, production builds,
+localhost, previous commit `2b11ce1` as reference): desktop perf 78 → 99,
+A11y/BP/SEO 100; phone perf 68 → 84, TBT 321 → 207 ms, LCP 5.9 → 4.0 s
+(localhost LCP is not the host's — confirm on a deploy URL), CLS 0. Three
+fixes found by the measurement, in the same change:
+- The hero burst is the phone LCP: `priority`, real `sizes`, and on screen
+  through the load at its resting opacity (the intro only spins it) —
+  LCP 5.1 → 4.0 s, perf 77 → 84.
+- The header's entrance and the hero kicker / sub / hint enter by clip or mask
+  at full opacity, never a fade (fix catalog §7): desktop A11y 96 → 100 (axe
+  sampled the Take Assessment pill mid-fade, 3.0–3.4:1).
+- The grow pictures scale but no longer rotate in, and keep their own width on
+  phones (`max-w-none`): BP 96 → 100 (`image-aspect-ratio`).
+
+Scroll (`yarn qa:scroll`, 3 runs): desktop **ideal**; phone **smooth**
+(cold max 50.5 ms median, every freeze 1/3, none in a Mimo block on the
+phone; desktop's 1/3 cold freezes include the name and grow blocks, runs 2–3
+clean). The reference build on the phone: also smooth, cold max 82.3 ms — no
+regression.
+
+Invariants added: the first screen's text never enters by opacity; the hero
+burst stays visible through the load. Still failing, not from this change:
+phone perf < 90 (reference 68), and `aria-allowed-role` on some runs from the
+Puzzle pieces (`role="listitem"` on `<article>` / `<a>`). (The Puzzle was removed on 2026-12-15, so that source is gone; re-run `yarn qa:axe` to confirm.)
+
 ## 2026-12-14 — Quietly's hill is the first screen
 
 The Offline Hill plate sits above the clinic hero and is visible through the
@@ -82,9 +150,6 @@ Baseline (local, before the pass): desktop 95, mobile 75 (LCP 5.5 s), A11y 96.
   Not re-measured since that retirement. Was, before the hill: `main` hidden
   from the first byte and the clip served closed → the photo first painted at
   the reveal. Mobile LCP 5.5 → ~2.0 s, perf 75 → 95–96.
-- **The Start loop is fetched only near the screen** (`start/rose-loop.tsx`):
-  no `src` (and `preload="none"`) until the section is within 25% of the
-  viewport; paused off screen; none under reduced motion or the robot form.
 - **The intro always ends** (`preloader.tsx` → `MAX_MS`, `SETTLE_MS`, `forced`):
   the count is a spring and only moves on animation frames; without the timer
   fallback a background tab or a held `load` event left the hill in night.

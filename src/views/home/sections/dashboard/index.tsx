@@ -21,7 +21,7 @@ export const Dashboard = () => {
   const { dashboard } = heroData;
 
   return (
-    <section aria-labelledby="dashboard-title" className="bg-surface pt-section">
+    <section aria-labelledby="dashboard-title" className="pt-section">
       <RevealGroup className="grid gap-8 px-page lg:grid-cols-12 lg:items-center lg:gap-gutter">
         <div className="flex flex-col items-start lg:col-span-5 lg:pr-6">
           <RevealItem>

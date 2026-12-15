@@ -30,6 +30,8 @@ interface VoiceLineProps {
   label: string;
   playLabel: string;
   pauseLabel: string;
+  /** The phone card's small pill: a smaller button and a short wave. */
+  compact?: boolean;
 }
 
 /**
@@ -38,7 +40,8 @@ interface VoiceLineProps {
  * rests in muted grey. Motion off: the wave stays still while "playing".
  * There is no audio file yet — the control is the shape the real one will take.
  */
-export const VoiceLine = ({ name, label, playLabel, pauseLabel }: VoiceLineProps) => {
+export const VoiceLine = ({ name, label, playLabel, pauseLabel, compact = false }: VoiceLineProps) => {
+  const bars = compact ? BARS.slice(0, 9) : BARS;
   const motionOff = useMotionOff();
   const [playing, setPlaying] = useState(false);
 
@@ -51,19 +54,19 @@ export const VoiceLine = ({ name, label, playLabel, pauseLabel }: VoiceLineProps
   });
 
   return (
-    <div className="flex items-center gap-3 rounded-full border border-line bg-background py-1.5 pr-4 pl-1.5">
+    <div className={`flex items-center rounded-full border border-line bg-background ${compact ? "gap-2 py-1 pr-3 pl-1" : "gap-3 py-1.5 pr-4 pl-1.5"}`}>
       <button
         type="button"
         aria-pressed={playing}
         aria-label={`${playing ? pauseLabel : playLabel} ${name}`}
         onClick={() => setPlaying((value) => !value)}
-        className="focus-ring grid size-9 shrink-0 place-items-center rounded-full bg-tomato text-inverse transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-foreground"
+        className={`focus-ring grid ${compact ? "size-7" : "size-9"} shrink-0 place-items-center rounded-full bg-tomato text-inverse transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-foreground`}
       >
         {playing ? <PauseIcon /> : <PlayIcon />}
       </button>
       <span className="sr-only">{label}</span>
-      <span aria-hidden className="flex h-6 min-w-0 flex-1 items-center justify-between gap-px">
-        {BARS.map((height, index) => (
+      <span aria-hidden className={`flex min-w-0 flex-1 items-center justify-between gap-px ${compact ? "h-4" : "h-6"}`}>
+        {bars.map((height, index) => (
           <animated.span
             key={`bar-${index}`}
             className={`w-0.5 origin-center rounded-full transition-colors duration-[var(--duration-fast)] ease-entrance ${playing ? "bg-tomato" : "bg-muted"}`}

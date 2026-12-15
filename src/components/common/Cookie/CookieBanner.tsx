@@ -42,7 +42,7 @@ export const CookieBanner = () => {
           opacity: style.opacity,
           transform: style.y.to((v) => `translateY(${v}px)`),
         }}
-        className="fixed bottom-4 left-4 right-4 z-50 flex flex-col gap-3 rounded-consent border border-consent-text/10 bg-consent-surface/95 p-5 font-sans text-consent-text shadow-2xl backdrop-blur-xl sm:bottom-12 sm:left-auto sm:right-12 sm:w-[420px] sm:p-6"
+        className="fixed bottom-[calc(var(--tabbar-offset)+--spacing(4))] left-4 right-4 z-50 flex flex-col gap-3 rounded-consent border border-consent-text/10 bg-consent-surface/95 p-5 font-sans text-consent-text shadow-2xl backdrop-blur-xl sm:bottom-[calc(var(--tabbar-offset)+--spacing(12))] sm:left-auto sm:right-12 sm:w-[420px] sm:p-6"
       >
         <h2 className="text-base font-medium leading-snug sm:text-lg">
           This website uses cookies

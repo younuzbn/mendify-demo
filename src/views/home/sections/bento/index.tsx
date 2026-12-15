@@ -14,7 +14,7 @@ import { BentoCardView } from "./cards";
 export const Bento = () => {
   const { eyebrow, title, lead, listLabel, columns } = bentoData;
   return (
-    <section id="proof" aria-labelledby="proof-title" className="overflow-x-clip bg-background px-page py-section text-foreground">
+    <section id="proof" aria-labelledby="proof-title" className="overflow-x-clip px-page py-section text-foreground">
       <RevealGroup className="mx-auto mb-block max-w-[51.25rem] text-center">
         <RevealItem>
           <p className={SECTION_EYEBROW}>{eyebrow}</p>

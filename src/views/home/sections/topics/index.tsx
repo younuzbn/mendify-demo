@@ -102,7 +102,7 @@ export const Topics = () => {
     <section
       id="topics"
       aria-labelledby="topics-title"
-      className="bg-background px-page py-section text-foreground"
+      className="px-page py-section text-foreground"
     >
       <RevealGroup className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end lg:gap-gutter">
         <div className="min-w-0 lg:col-span-7">

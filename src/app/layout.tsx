@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Red_Hat_Mono } from "next/font/google";
+import { Fraunces, Inter, Kaushan_Script, Red_Hat_Mono } from "next/font/google";
 
 import {
   generateMetadata,
@@ -13,7 +13,7 @@ import { CursorPill } from "@/components/common/cursor-pill";
 import { JsonLd } from "@/components/common/json-ld";
 import { originSyncScript } from "@/components/common/origin-sync";
 import { ReducedMotion } from "@/components/common/reduced-motion";
-import { Header, Menu } from "@/components/shell";
+import { Header, Menu, TabBar } from "@/components/shell";
 import { shellData } from "@/data/mocks/shell";
 import { ScrollLayout } from "@/layouts/scroll-layout";
 import { SCROLL_TOP_SCRIPT, VIEWPORT_WIDTH_SCRIPT } from "@/lib/breakpoints";
@@ -37,6 +37,22 @@ const redHatMono = Red_Hat_Mono({
   display: "swap",
 });
 
+// The Mimo story (brand book 2026): Fraunces stands in for Recoleta on its
+// headlines, Kaushan Script for the hand-written lines.
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  axes: ["SOFT"],
+  display: "swap",
+});
+
+const kaushan = Kaushan_Script({
+  variable: "--font-kaushan",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
 export const metadata: Metadata = generateMetadata();
 export const viewport: Viewport = generateViewport();
 
@@ -55,7 +71,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const fonts = [inter.variable, redHatMono.variable].join(" ");
+  const fonts = [inter.variable, redHatMono.variable, fraunces.variable, kaushan.variable].join(" ");
 
   return (
     // `data-consent` is set on <html> by CONSENT_FLAG_SCRIPT before hydration.
@@ -81,6 +97,7 @@ export default function RootLayout({
           <Menu shell={shellData} />
           <CursorPill />
           {children}
+          <TabBar shell={shellData} />
         </ScrollLayout>
       </body>
     </html>

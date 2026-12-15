@@ -118,7 +118,7 @@ export const Archive = () => {
   const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(geo ? `${geo.latitude},${geo.longitude}` : address)}`;
 
   return (
-    <section id="archive" aria-labelledby="archive-title" data-bleed className="bg-surface px-page py-section">
+    <section id="archive" aria-labelledby="archive-title" data-bleed className="px-page py-section">
       <div className="mx-auto max-w-[75rem]">
         <RevealGroup className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-gutter">
           <div className="lg:col-span-7">

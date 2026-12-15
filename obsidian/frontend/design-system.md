@@ -200,7 +200,7 @@ folder, graphite text on paper; stamp red only for the court seal; petrol is
 the second colourway, defined but unused. Roles: `background`, `foreground`,
 `surface`, `surface-raised`, `paper*`, `folder*`, `paper-foreground` /
 `-muted` / `-subtle` / `-line`, `seal`, `glow`, `glow-soft`, `menu-surface*`.
-Header logo panel: `--header-logo-surface` (paper) and `--header-logo-radius`
+Caption size (11 / 14, the smallest step, for the tab bar's labels): `--raw-font-size-caption` → `--text-caption-size` → `text-caption`. Bottom tab bar (below 769): `--tabbar-surface` → `bg-tabbar`, `--tabbar-height` (`--raw-space-tabbar` 4 rem + the safe-area inset) → `h-tabbar`, `--tabbar-offset` (the height, `--raw-space-none` from 769) → `spacing-tabbar-offset`, for anything fixed at the bottom. Header logo panel: `--header-logo-surface` (paper) and `--header-logo-radius`
 (`--raw-radius-lg`, 16), bound as `bg-header-logo` / `rounded-br-header-logo`.
 Cards and tiles: `--card-radius` (`--raw-radius-lg`, 16), bound as `rounded-card`.
 Tailwind's default palette is switched off (`--color-*: initial`). No dark

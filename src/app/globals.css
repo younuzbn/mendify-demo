@@ -1,5 +1,6 @@
 /* `source("../")` limits class detection to `src/`. */
 @import "tailwindcss" source("../");
+@import "../style/sections/mimo.css";
 
 /* ---------------------------------------------------------------------------
    TIER 1 — PRIMITIVES  (`--raw-*`)
@@ -108,6 +109,8 @@
   --raw-type-body-m-line-390: 24;
   --raw-font-size-body-s: 0.875rem; /* 14 */
   --raw-line-height-body-s: 1.3125rem; /* 21 */
+  --raw-font-size-caption: 0.6875rem; /* 11 — tab bar labels */
+  --raw-line-height-caption: 0.875rem; /* 14 */
   --raw-tracking-display: -0.06em;
   --raw-tracking-h1: -0.05em;
   --raw-tracking-h2: -0.03em;
@@ -121,6 +124,9 @@
   --raw-space-margin-768: 20;
   --raw-space-margin-390: 20;
   --raw-space-header-1440: 84;
+  /* The phone/tablet bottom tab bar, before the home-indicator inset; and a zero for offsets that switch off. */
+  --raw-space-tabbar: 4rem;
+  --raw-space-none: 0rem;
   --raw-space-header-1024: 84;
   --raw-space-header-768: 72;
   --raw-space-header-390: 64;
@@ -195,8 +201,15 @@
   --inverse: var(--raw-color-paper);
   --focus-ring: var(--raw-color-riso-blue);
   --menu-surface: var(--raw-color-paper);
+  /* The bottom tab bar (below 769): its ground, its height with the home-indicator inset, and how far
+     fixed things at the bottom (the consent card) must sit above it — none once the bar is gone. */
+  --tabbar-surface: var(--raw-color-paper);
+  --tabbar-height: calc(var(--raw-space-tabbar) + env(safe-area-inset-bottom));
+  --tabbar-offset: var(--tabbar-height);
   /* The white panel behind the header logo, rounded at its bottom-right corner only. */
   --header-logo-surface: var(--raw-color-paper);
+  /* The header's words while the bar is clear over the first screen (the Mimo hero is light). */
+  --header-ink-clear: var(--raw-color-ink);
   --header-logo-radius: var(--raw-radius-lg);
   /* Cards and tiles (the dashboard doors). */
   --card-radius: var(--raw-radius-lg);
@@ -256,6 +269,8 @@
   --text-body-m-leading: calc(var(--raw-type-body-m-line-390) * var(--raw-w390) + var(--raw-type-body-m-line-768) * var(--raw-w768) + var(--raw-type-body-m-line-1024) * var(--raw-w1024) + var(--raw-type-body-m-line-1440) * var(--raw-w1440));
   --text-body-s-size: var(--raw-font-size-body-s);
   --text-body-s-leading: var(--raw-line-height-body-s);
+  --text-caption-size: var(--raw-font-size-caption);
+  --text-caption-leading: var(--raw-line-height-caption);
   --text-display-tracking: var(--raw-tracking-display);
   --text-h1-tracking: var(--raw-tracking-h1);
   --text-h2-tracking: var(--raw-tracking-h2);
@@ -331,6 +346,7 @@
 
 @media (width >= 48.0625rem) {
   :root {
+    --tabbar-offset: var(--raw-space-none);
     --cols: 12;
     --frame: 1024;
     --raw-w768: 0rem;
@@ -397,7 +413,20 @@ main > div:not([data-bleed]) {
   --color-inverse: var(--inverse);
   --color-focus-ring: var(--focus-ring);
   --color-menu-surface: var(--menu-surface);
+  --color-tabbar: var(--tabbar-surface);
   --color-header-logo: var(--header-logo-surface);
+  --color-header-ink-clear: var(--header-ink-clear);
+  /* Mimo story — block tokens in src/style/sections/mimo.css. */
+  --color-mimo-ground: var(--mimo-ground);
+  --color-mimo-ground-warm: var(--mimo-ground-warm);
+  --color-mimo-ink: var(--mimo-ink);
+  --color-mimo-ink-soft: var(--mimo-ink-soft);
+  --color-mimo-accent: var(--mimo-accent);
+  --color-mimo-glow: var(--mimo-glow);
+  --color-mimo-glow-soft: var(--mimo-glow-soft);
+  --color-mimo-haze: var(--mimo-haze);
+  --color-mimo-mist: var(--mimo-mist);
+  --color-mimo-copy: var(--mimo-copy);
   --color-hill-ink: var(--hill-ink);
   --color-hill-shade: var(--hill-shade);
   --color-hill-field: var(--hill-field);
@@ -448,6 +477,8 @@ main > div:not([data-bleed]) {
   --text-body-m--line-height: var(--text-body-m-leading);
   --text-body-s: var(--text-body-s-size);
   --text-body-s--line-height: var(--text-body-s-leading);
+  --text-caption: var(--text-caption-size);
+  --text-caption--line-height: var(--text-caption-leading);
   --text-label: var(--text-body-s-size);
   --text-label--line-height: var(--text-body-s-leading);
   --text-label--letter-spacing: var(--text-label-tracking);
@@ -455,6 +486,8 @@ main > div:not([data-bleed]) {
   --spacing-page: var(--page-margin);
   --spacing-gutter: var(--gutter);
   --spacing-header: var(--header-height);
+  --spacing-tabbar: var(--tabbar-height);
+  --spacing-tabbar-offset: var(--tabbar-offset);
   --spacing-intro: var(--intro-gap);
   --spacing-section: var(--block-padding);
   --spacing-label: var(--label-gap);

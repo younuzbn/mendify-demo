@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Changelog
@@ -16,7 +16,37 @@ For *why* the conventions are what they are, see [[decisions-log]].
 
 ---
 
+## 2026-12-15
+
+**Meet Mimo: premium, compact note cards.** The six notes are white frosted cards with a honey number and a soft shadow; on phones they use smaller type so all six fit even on a 320 px screen, and on tablets two cards moved so none overlap.
+
+**Plum section: the big word is “Mendify” again** (“Mend” + “ify” sliding together), with the new Talk / Heal lines and “Small steps. Real change.” kept.
+
+**Hero: two small lines removed.** The “Mendify · 2026” label above the headline and the “scroll gently” hint at the bottom of the hero are gone (and their copy in `mimo.hero`).
+
+**Plum section: new words, same animation.** “The philosophy behind the name / Mend + ify / Not fixed. Becoming whole.” is replaced by “What happens here / Be well. / Talk · Heal / Small steps. Real change.” (`mimo.name`); the hero bridge that led into it now reads “Care that starts with you / Every story deserves to be heard. / Yours too.” (`mimo.hero.bridge`).
+
+**Header: hamburger icon.** On phones and tablets the top-right “Menu” text is now a hamburger icon that crossfades to an × when the menu is open; screen readers still hear “Menu” / “Close”.
+
+**Start: brand mimosa instead of roses.** The “Start with one conversation” background is now the brand book's mimosa — two out-of-focus blooms (the hero burst over a rose pom-pom, on stems with fronds) swaying on slow springs, on cream with lavender and rose light (`start/mimosa-field.tsx`). The roses photo, the 4K video and `rose-loop.tsx` are deleted (~4.5 MB less).
+
+**Tab bar icons and labels smaller** (icons 24 → 20 px, labels 14 → 11 px on the new `text-caption` size).
+
+**Bottom tab bar on phones and tablets.** Below 769 a fixed bar carries Home, Therapist, Assessment, Blog and Sign In (`components/shell/tab-bar.tsx`, links in `shellData.tabs`), padded over the home indicator; new tokens `--tabbar-surface`, `--tabbar-height`, `--tabbar-offset`. The consent card now sits above it, the page ends with a spacer so nothing hides under it, and it fades away while the menu is open. Also corrected: the compact expert card shows below 561 (this project's `md`), not 768.
+
+**Expert cards redesigned for phones.** Two a row, four to a screen: a photo-led compact card (portrait with a years tag, name, role, fee), the focuses in an auto-drifting strip split by “|” (new `experts/focus-ticker.tsx`), and a compact voice pill beside a Book button. Tablet and desktop are unchanged.
+
+**“It clicked for 2,500 sessions” (the Puzzle) removed** on the owner's request: `sections/puzzle/` and `data/mocks/puzzle.ts` are gone (its two photos stay, Topics and Proof use them). The spiral now leads into Proof.
+
+**One lavender wash from Meet Mimo to the map.** Meet's background shade now continues behind the Dashboard, Experts, Stories, Topics, Latest, Puzzle, Proof, Mission and the clinic map (a `bg-mimo-mist` wrapper in the home view); the sections dropped their own white/grey grounds, expert cards turned white so they still lift off it, and the map's faded edges melt into the wash.
+
+**“How Mimo helps you grow” removed** on the owner's request: `mimo/grow.tsx`, its copy in `mimo.ts`, the five `grow-*.webp` cut-outs and the `mimo-step` tokens are gone. Meet Mimo now leads straight into the wellness dashboard.
+
+**Hero bridge.** The Mimo hero's second half was empty (words faded late, then nothing until the plum section). The headline now leaves by 55 % of the scroll and a bridge line (“Every name has a reason. Here's ours.”, three trust facts) rises in its place, handing over to the Mend + ify section.
+
 ## 2026-12-14
+
+**Mimo story added; the Mimo hero replaces the hill.** Five blocks from the brand book prototype (`sections/mimo/`): hero “A safe space to heal.” (now `#top` and the h1), the Mend + ify name, Meet Mimo, How Mimo helps you grow (sideways), and the mission before the Book strip. Spring-only scroll motion via `useScrub`. New block tokens `src/style/sections/mimo.css` (colour bindings in `globals.css` after the reset), fonts Fraunces + Kaushan Script, assets in `public/assets/mimo/`. The header's clear-bar text is now `--header-ink-clear` (ink), since the hero is light. The hill code stays, unmounted. Measured against the previous commit: desktop perf 78 → 99, phone 68 → 84 (details in optimization-history). The header now enters by a clip sweep instead of a fade.
 
 **FAQ and footer restyled, questions open on a spring.** The purple care card and the frosted question and footer panels are gone, replaced by hairline-ruled blocks like the clinic section. Questions are a new `faq/accordion.tsx`: each answer's height and opacity animate on a spring (one open at a time, instant with reduced motion, all open for robots). The footer's Send button is purple.
 

@@ -27,17 +27,22 @@ const currentSection = (hrefs: readonly string[]): string | null => {
 };
 
 /**
- * Header: over the hill the bar is clear, so the sky shows through. Once that
+ * Header: over the first screen the bar is clear, so the hero shows through. Once that
  * section has scrolled away it is a paper bar again (the wordmark is drawn
  * for white) 84 / 84 / 72 / 64.
  * 1440 / 1024: Find a Therapist · Services · Conditions · Clinics · Blog, then
- * Sign in and Take Assessment. Below that: the logo and Menu.
+ * Sign in and Take Assessment. Below that: the logo and a hamburger icon.
  *
  * Sticky: scrolling down past the first screen slides it away (y −100%),
  * scrolling up brings it back, 0.3 s ease-out. Entrance after the preloader:
- * opacity 0→1, y −8→0, 0.5 s; the items 60 ms apart.
+ * a top-down clip sweep at full opacity (no fade: an audit that samples it
+ * mid-entrance must read full-contrast text — fix catalog §7), y −8→0, 0.5 s;
+ * the items 60 ms apart. The clip is removed at rest.
  * Past 1920 it stays full width with 1440 sizes (stepped values, not scaled).
  */
+/** The entrance's 0–1 as a clip from the top, gone at rest (nothing clipped, e.g. underlines). */
+const sweep = (o: number) => (o >= 1 ? "none" : `inset(0 0 ${(1 - o) * 100}% 0)`);
+
 export const Header = ({ shell }: { shell: ShellData }) => {
   const motionOff = useMotionOff();
   const still = useStill();
@@ -96,7 +101,7 @@ export const Header = ({ shell }: { shell: ShellData }) => {
 
   const NavLink = ({ item, index }: { item: ShellLink; index: number }) => (
     <animated.li
-      style={{ opacity: items[index].opacity, transform: items[index].y.to((v) => `translate3d(0, ${v}px, 0)`) }}
+      style={{ clipPath: items[index].opacity.to(sweep), transform: items[index].y.to((v) => `translate3d(0, ${v}px, 0)`) }}
     >
       <a href={item.href} aria-current={current === item.href ? "true" : undefined} className={`${ITEM} inline-block`}>
         {item.label}
@@ -110,23 +115,27 @@ export const Header = ({ shell }: { shell: ShellData }) => {
       type="button"
       aria-expanded={menuOpen}
       aria-controls="site-menu"
+      aria-label={menuOpen ? shell.closeLabel : shell.menuLabel}
       onClick={() => setMenuOpen(!menuOpen)}
-      className={`${ITEM} order-1 grid text-right lg:hidden`}
+      className={`${ITEM} order-1 -mr-2 grid size-11 place-items-center lg:hidden`}
     >
-      {/* Menu ↔ Close crossfade 0.2 s, both in one cell so the width holds. */}
-      <span
-        aria-hidden={menuOpen}
-        className={`col-start-1 row-start-1 text-right transition-opacity duration-[var(--duration-fade)] ${menuOpen ? "opacity-0" : "opacity-100"}`}
+      {/* Hamburger ↔ close crossfade 0.2 s, both in one cell so the size holds. */}
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden
+        focusable="false"
+        className={`col-start-1 row-start-1 size-6 transition-opacity duration-[var(--duration-fade)] ${menuOpen ? "opacity-0" : "opacity-100"}`}
       >
-        {shell.menuLabel}
-      </span>
-      <span
-        aria-hidden={!menuOpen}
-        className={`col-start-1 row-start-1 text-right transition-opacity duration-[var(--duration-fade)] ${menuOpen ? "opacity-100" : "opacity-0"}`}
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" />
+      </svg>
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden
+        focusable="false"
+        className={`col-start-1 row-start-1 size-6 transition-opacity duration-[var(--duration-fade)] ${menuOpen ? "opacity-100" : "opacity-0"}`}
       >
-        {shell.closeLabel}
-      </span>
-      <UnderLine className="-bottom-1 h-0.5" />
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" />
+      </svg>
     </button>
   );
 
@@ -136,14 +145,14 @@ export const Header = ({ shell }: { shell: ShellData }) => {
   return (
     <animated.header
       data-site-header
-      className={`fixed inset-x-0 top-0 z-40 h-header ${paper ? "text-foreground" : "text-hill-ink"}`}
+      className={`fixed inset-x-0 top-0 z-40 h-header ${paper ? "text-foreground" : "text-header-ink-clear"}`}
       // Hidden = −100% and 4 px more: the scaled height is fractional (64 × 0.949 =
       // 60.7 px), and exactly −100% left its last row on screen as a coral hairline.
       style={{ transform: y.to((v) => `translate3d(0, calc(${v}% + ${(v / 100) * 4}px), 0)`) }}
     >
       <animated.div
         className={`relative flex h-full items-center border-b transition-colors duration-[var(--duration-fast)] ease-entrance ${paper ? "border-line bg-background" : "border-transparent bg-transparent"}`}
-        style={{ opacity: enter.opacity, transform: enter.y.to((v) => `translate3d(0, ${v}px, 0)`) }}
+        style={{ clipPath: enter.opacity.to(sweep), transform: enter.y.to((v) => `translate3d(0, ${v}px, 0)`) }}
       >
         {/* The logo sits on its own white panel, over the hill too. Its bottom-right corner is
             rounded; at the top-right the edge flares out to the right in a concave curve
@@ -172,7 +181,7 @@ export const Header = ({ shell }: { shell: ShellData }) => {
 
         <animated.div
           className="ml-auto flex items-center gap-4 pr-page md:gap-5"
-          style={{ opacity: items[shell.nav.length].opacity }}
+          style={{ clipPath: items[shell.nav.length].opacity.to(sweep) }}
         >
           <a href={shell.signIn.href} className={`${ITEM} hidden lg:inline-block`}>
             {shell.signIn.label}

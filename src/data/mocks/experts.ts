@@ -47,6 +47,12 @@ export const expertsData = {
     session: "Session",
     more: "more",
     practice: "years of practice",
+    /** The same, short, on the compact phone card. */
+    practiceShort: "yrs",
+    /** The Book button on the compact phone card. */
+    bookShort: "Book",
+    /** Screen-reader name for the phone card's moving topics line. */
+    focusStrip: "Areas of focus",
     worksWith: "Works with",
     voice: "Voice intro",
     play: "Play voice intro from",

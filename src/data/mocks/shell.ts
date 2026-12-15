@@ -23,6 +23,15 @@ export const shellData = {
   ] as ShellLink[],
   signIn: { label: "Sign in", href: `${SITE}/login` } as ShellLink,
   assessment: { label: "Take Assessment", href: `${SITE}/find-a-counsellor` } as ShellLink,
+  /** The bottom tab bar below 769 (phones and tablets), in order. `icon` picks the line icon. */
+  tabs: [
+    { label: "Home", href: "#top", icon: "home" },
+    { label: "Therapist", href: `${SITE}/find-a-therapist`, icon: "therapist" },
+    { label: "Assessment", href: `${SITE}/find-a-counsellor`, icon: "assessment" },
+    { label: "Blog", href: `${SITE}/blog`, icon: "blog" },
+    { label: "Sign In", href: `${SITE}/login`, icon: "account" },
+  ] as const,
+  tabsLabel: "Quick links",
   menuLabel: "Menu",
   closeLabel: "Close",
   issue: ["Clinic", "Pattoor"],
