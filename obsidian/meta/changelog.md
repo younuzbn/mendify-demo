@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-14
+updated: 2026-12-19
 ---
 
 # Changelog
@@ -15,6 +15,53 @@ remembering. Routine commits do not need an entry.
 For *why* the conventions are what they are, see [[decisions-log]].
 
 ---
+
+## 2026-12-19
+**Booking: demo checkout line removed.** The pay footer no longer says “Demo checkout: no money is taken.” Field errors still appear there. [[booking]]
+
+**Booking: no blue box on the detail fields.** Clicking an underlined field drew the blue keyboard focus ring around it. Focus now only turns the underline tomato. [[booking]] · [[common]]
+
+**Booking: leftover height split equally.** On desktop the ticket and step no longer sit against the bar with empty space underneath. The leftover height under the bar is shared equally above and below. [[booking]]
+
+**Booking: content column restored.** Moving the chrome into the booking bar had left the ticket and step card narrower, with unequal top and bottom gaps. The content is `max-w-7xl` again, the bar lines up with it, and the space under the bar matches the space at the foot. [[booking]]
+
+**Booking: own header.** The site nav is gone on the booking page. The bar holds All therapists, the step title, and the Time / Details & pay labels. [[booking]] · [[shell]]
+
+**Booking: open times in ruled rows.** The time list is rows of times separated by `|`, with a hairline between rows; the chosen time turns purple. Two across by default, three on a short laptop. [[booking]]
+
+**Booking: open, ruled layout.** The boxed cards are gone — the page is divided by hairlines: underline fields and tabs, a ruled ticket, packs split by rules, calendar days as circles. Still one screen from 1024×600 to 1440×900, with every error showing. [[booking]]
+
+**Booking: labels inside the fields; fits short laptops.** Field names sit inside the boxes and errors take their place, so nothing is cropped and the card never scrolls — measured down to 1024×600, with every error showing. New `short:` variant (desktop under 700 px tall). [[booking]]
+
+**Booking: two steps, one screen.** Five steps became two — Choose a time; Confirm and pay — and the live ticket replaces the review step. On desktop the page is one screen, with the calendar and photo heights following the screen; no scrolling measured at 1024×768, 1280×720, 1366×768, 1440×900 and 1920×1080. [[booking]]
+
+**Booking: one screen per step; no visible demo codes.** Each booking step now fits a 1366×768 laptop screen without scrolling (smaller stepper and fields, details four across, review in columns). The WhatsApp code (123456) and the promo code (WELCOME10) still work but are no longer printed on the page. Fixed: the new pages used `sm:`, which this project switches off.
+
+**Sign-in and booking (demo).** `/login` (WhatsApp code 123456, any email and password, a stand-in Google sheet, name step) and `/therapists/[slug]/book` (Session → Date → Details → Review → Pay → booked, beside a live ticket with a 5-minute hold). Book links and the header Sign in now point here; the header shows "Hello, name" with Sign out. New: `use-session.ts`, `components/ui/form.tsx`, `alert`/`ok` colour tokens. ADR-0045.
+
+**Therapist photos centred on the face.** All 48 re-cropped from the originals with face detection, so each person sits in the horizontal centre of their card (the automatic crop before had often favoured the background). 1.1 MB in all.
+
+**Find a therapist: real photos.** All 48 therapist photos downloaded from mendify.in into `public/assets/therapists/` (480 × 600 WebP, 1.2 MB in all) and shown on the directory cards (a full photo panel) and the hero stack (round avatars). The home Experts cards keep the placeholder.
+
+**Find a therapist: own cards, no concern chips (owner).** The concern filter row is gone (the other filters stay). The directory now uses its own `TherapistCard`: wide, with a portrait panel, a colour tag per kind, qualification, languages, focuses as one line, and the slot, fee and Book a session at the foot. Two columns from 1024. The home Experts cards are unchanged; `ExpertCard` lost the `lead` prop it had only for the chips.
+
+**Find a therapist hero redesigned (owner: no background image).** The home wash on paper; “Find a **therapist**” with the last word purple; three figures over a hairline; “Not sure who to see?” as a purple band; and at the right a fanned hand of three real therapist cards that rise in and open on hover or focus (springs). The header is paper from the top here (a `#top` marker). New token `--shadow-lift` (`--raw-shadow-lift` → `--card-lift`).
+
+**New page: Find a therapist (`/find-a-therapist`).** A directory in the home page's style, based on mendify.in's page: the hill at dusk as the hero (h1, three facts in glass chips, "Not sure who to see?"), concern chips, a filter panel (who you see, language, experience, availability, sort), a live count, the home expert cards twelve at a time, how it works in three steps, the trust strip, and the home footer. 48 therapists in `data/mocks/therapists.ts`. Has its own robot route (`/robot-view/find-a-therapist`, proxy `ANIMATED`) and a `ROUTES` entry. The header nav, the home hero button, the dashboard tile, Experts' See all and the footer now link to it. The header logo goes to `/` on pages other than home. New `IntroDone` (common). `ExpertCard` gained `next: null` (no open times) and `lead`. See [[find-therapist]], ADR-0044.
+
+**Experts: next slot on each card.** Each therapist card shows “Next: today 8:00 am” under the role and fee (`next` on `Expert`, label `card.next`). It is a fixed demo value for now, not live availability.
+
+**No television on the hill.** The owner didn't like the TV in the hero. It is painted out of `public/assets/offline-hill/hill.webp`: the sky is filled row by row from either side, and the grass with crest-matched grass from beside it. The new file is 131 KB (was 178). The WebGL plate no longer draws the tube: the sunset video, poster, screen uniforms and collapse springs are gone from `scene.ts` / `shaders.ts`. `screen-mark.tsx` (the Mendify mark on the glass) is deleted. Also gone: `tv-vivid-sunset.mp4`, `tv-poster.webp`, `offline-hill/mark.png`, and the `hill-tube` / `hill-spill` / `hill-mark` tokens. The night-to-golden sky, wind, gusts and seeds are unchanged. The old photo is in git history and on `version-bee`.
+
+**Mimosa colour toned down.** The pink heads are 25% less saturated and 3% less bright, a dustier, natural lilac-pink. Only pixels well above green in red are graded, so leaves and stems are untouched. `mimosa.webp` 141 KB.
+
+**More mimosa, airier heads.** Five more flowers, two left and three right of the clump, rooted along the measured crest (it slopes from y≈640 on the left to ≈667 on the right). Each head has 20% fewer filaments. The sprite is now 544 × 160 photo px (2176 × 640, 142 KB). Where the copy column would touch the left-hand flowers (1024 × 768, squarer screens), they are hidden whole; the trim is measured from the text lines, not fixed to a breakpoint.
+
+**Mimosa sharper, and swaying.** The owner found the flowers low quality, since they were baked into the 1536 px photo and stretched on retina screens. They are now a separate 4× sprite (`mimosa.webp`, 84 KB), rendered at 8× and averaged down. The WebGL plate draws it over the photo and sways it from the root in a small wind; the still shows it unmoving. `hill.webp` is back to the flower-free 131 KB, and the wind mask no longer holds the flowers still. ADR-0043.
+
+**Mimosa pudica on the crest.** Where the TV was, the fill looked smudged. One cause was the TV's black box still left in `wind-mask.png`, which kept that rectangle frozen while the sky and grass moved around it. The mask is rebuilt from its surroundings, and a low clump of mimosa pudica (the brand flower) is painted into `hill.webp`: seven fluffy lilac-pink heads, stems and leaves, drawn procedurally at 4× and graded to the golden light. The photo is now 146 KB. The flowers hold still in the wind mask, with a soft margin.
+
+**Background music.** A looping piano track (`public/assets/audio/the-mountain-piano.mp3`, 2.3 MB, loaded only once it starts) plays across the site. Browsers block audio until a gesture, so it starts on the visitor's answer to the cookie banner (Accept all, Reject all, or Save/Accept/Reject in the preferences modal); a returning visitor, who sees no banner, starts it with their first tap or key press. The header has a music toggle (`shell/sound-toggle.tsx`) before Sign in / Menu: a speaker, crossed out when muted, and four sound bars that bounce on springs while it plays. Muting is kept between visits (`useSound`, `src/hooks/use-sound.ts`); a background tab pauses it. See [[shell]] → Background music.
 
 ## 2026-12-14
 

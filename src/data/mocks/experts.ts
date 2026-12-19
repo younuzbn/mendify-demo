@@ -1,11 +1,14 @@
 /**
  * Featured therapists. The eight cards are the first row on mendify.in
  * (the phone grid stops at eight). Facts are that page's own lines.
- * "Next:" times are live slots, so they are not copied.
+ * "Next:" is each card's next open slot. It is a fixed demo value for now:
+ * swap `next` for the live booking slot when the booking API is wired in.
  */
 const SITE = "https://www.mendify.in";
 /** One cutout for every card until each clinician has their own. */
 const PORTRAIT = "/assets/experts/portrait.png";
+/** Demo slot shown on every card until live availability is wired in. */
+const NEXT_SLOT = "today 8:00 am";
 
 export interface Expert {
   name: string;
@@ -13,6 +16,8 @@ export interface Expert {
   fact: string;
   focuses: string[];
   fee: string;
+  /** The next open slot, as shown after "Next:"; `null` = no open times yet. */
+  next: string | null;
   src: string;
   profileHref: string;
   bookHref: string;
@@ -30,21 +35,25 @@ const person = (
   role,
   fact,
   fee,
+  next: NEXT_SLOT,
   src: PORTRAIT,
   focuses,
   profileHref: `${SITE}/therapists/${slug}`,
-  bookHref: `${SITE}/therapists/${slug}/book`,
+  /* The local booking flow (every home expert is in the directory too). */
+  bookHref: `/therapists/${slug}/book`,
 });
 
 export const expertsData = {
   title: "Real people, genuine care",
-  browse: { label: "See all therapists", href: `${SITE}/find-a-therapist` },
+  browse: { label: "See all therapists", href: "/find-a-therapist" },
   /** Labels on the expert card (`experts/expert-card.tsx`, `experts/voice-line.tsx`). */
   card: {
     book: "Book a session",
     profile: "Profile",
     experience: "Experience",
     session: "Session",
+    next: "Next:",
+    noSlot: "No open times yet",
     more: "more",
     practice: "years of practice",
     worksWith: "Works with",

@@ -29,10 +29,9 @@ reduced motion as done.
   still loading. Both are timers, not the spring: a background tab pauses
   animation frames and a slow resource can hold the `load` event, and either
   used to leave the hill in night.
-- The Mendify mark on the television glass shrinks and zooms slightly while
-  the count runs, then settles. Reduced motion and the robot form leave it still.
 - At 100 the bar fades, the scroll lock lets go, and the hill plays the same
-  rise as pressing its pill from Offline (the tube opens, the sky warms).
+  rise as pressing its pill from Offline (the sky warms). The television and the
+  Mendify mark on its glass were removed on 2026-12-19.
   Reduced motion: the bar goes at once and the still switches to the day.
   With motion on, the still and the phone ground rise too (`--hill-dawn`
   0 → 1 over 2.2 s, a spring in `plate.tsx`), so a page whose WebGL plate is

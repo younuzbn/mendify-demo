@@ -5,6 +5,28 @@ What the optimization pipeline (`getlayers-pipeline/optimization-pipeline`, sour
 measured, and what must not be undone. Kept current in the same commit as any
 performance-, SEO-, motion- or loading-related change (AGENTS.md). Last updated 2026-12-14.
 
+## 2026-12-19 — Sign-in and booking pages
+
+New pages only, no change to existing loading. `/login` preloads the hill
+photo (`priority`, its LCP on desktop); the booking ticket's photo is
+`priority` (`sizes` 17 rem at `xl`, 15 rem at `lg`, 100vw below — updated
+with the two-step redesign, whose ticket column is 15 / 17 rem). Both routes are static and `noIndex`, so
+Lighthouse SEO there is not a target. `check-motion` and axe pass on both. Not
+measured with Lighthouse. **Invariant:** the session store keeps
+`skipHydration` and rehydrates after mount, or the header renders a different
+Sign in state on the server and the client (a hydration mismatch).
+
+## 2026-12-19 — Therapist photos on /find-a-therapist
+
+48 photos from mendify.in, 35 MB as downloaded, shipped as 480 × 600 WebP
+q80 (1.1 MB in all, ~23 KB each; re-cropped centred on each face the same day) in `public/assets/therapists/`. They render
+through `next/image`: `fill` with `sizes="(min-width: 769px) 11rem, 100vw"`
+on the cards, `3.5rem` in the hero stack. None is `priority` (the h1 is the
+LCP), and only the twelve cards shown are in the DOM. Measured: 12 of 12
+loaded, none broken; `check-motion` and axe pass. Lighthouse not re-run for
+this change. **Invariant:** keep the originals out of `public/`; a new photo
+goes through the same resize.
+
 ## 2026-12-14 — Quietly's hill is the first screen
 
 The Offline Hill plate sits above the clinic hero and is visible through the
@@ -151,6 +173,20 @@ node tools/deploy.mjs gutter                      # temporary host
 node tools/measure.mjs gutter --hosted --psi      # the record
 node tools/safari-scroll.mjs gutter --route / --runs 3 --shots
 ```
+
+## 2026-12-19 — Television removed from the hill
+
+**What changed:** the hill still is re-encoded without the TV (`hill.webp` 178 → 131 KB, same 1536 × 1024, still the LCP image, still `fetchPriority="high"`). The plate no longer creates a `<video>` or fetches `tv-vivid-sunset.mp4` (1.2 MB) / `tv-poster.webp` (44 KB). It no longer uploads a video texture per frame or runs the tube block in the fragment shader. The `ScreenMark` `<img>` is gone from the first screen. **Blamed by:** design request (owner), not a measurement. **Measured:** `check-motion` on the production build passes (reduced motion 7 ms, Googlebot 1 ms, GPTBot 1 ms, 0 ms long tasks). Lighthouse and scroll were not re-measured. The bytes are lower by construction. **Invariant:** none added. The hill still keeps `fetchPriority="high"` and stays the first paint.
+
+Later still: the flowers moved out of the photo into their own sprite (`mimosa.webp`, 84 KB, 1240 × 640). It's a first-screen `<img>` with `fetchPriority="low"` / `decoding="async"`, so it never competes with the hill photo, which is still the LCP at `fetchPriority="high"` and back to 131 KB. In the plate it's one more texture (unit 3, uploaded once, premultiplied). The fragment shader samples it only inside the sprite's box: one texture read per pixel there, none elsewhere. `check-motion` on the production build passes (8 / 2 / 1 ms, 0 ms long tasks). Lighthouse and scroll frame times were not re-measured. **Invariant:** the sprite never takes `fetchPriority="high"`, and the photo stays the LCP.
+
+Then: the sprite widened to twelve flowers (`mimosa.webp` 84 → 142 KB, still `fetchPriority="low"`). `mimosaCut()` reads text-line rects (`Range.getClientRects`) in the hero column, but only in a ResizeObserver callback batched to one rAF, plus once after fonts load and once when the intro ends. Never per frame. The plate reads the result as one uniform per draw. `check-motion` passes (5 / 1 / 1 ms, 0 ms long tasks). **Invariant:** the copy-overlap measurement stays out of the frame loop.
+
+Earlier the same day: mimosa flowers painted into the still (`hill.webp` 131 → 146 KB, same size, still the LCP image) and `wind-mask.png` rebuilt (13.6 → 21 KB). Nothing in the code changed. `check-motion` on the production build passes again (4 / 1 / 2 ms, 0 ms long tasks). Lighthouse was not re-measured.
+
+## 2026-12-19 — Background music and header sound bars
+
+**What changed:** `shell/sound-toggle.tsx` adds four react-spring bars in the header, looping (`loop: { reverse: true }`) only while the music plays and gated on `useMotionOff()`. `use-sound.ts` creates the 2.3 MB mp3's `Audio` only on the first gesture (consent answer / first tap). **Blamed by:** design request. **Measured:** `check-motion` passes against the production build (reduced motion 8 ms, Googlebot 2 ms, GPTBot 1 ms, 0 ms long tasks). Lighthouse and scroll were not measured. **Invariant:** the audio is never fetched or played before a gesture (no `<audio preload>` in the markup, no autoplay), so the first load stays unchanged. The bar loop never runs with motion off, or while quiet.
 
 ## 2026-12-14 — Topics photo bento
 

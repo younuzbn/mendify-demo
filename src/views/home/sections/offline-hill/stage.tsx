@@ -21,7 +21,7 @@ const useIntroDone = () => {
 };
 
 /**
- * The clinic introduction, left of the television and centred in the sky.
+ * The clinic introduction, on the left and centred in the sky.
  * On a phone it stays in the upper sky so the set remains below it.
  */
 export const HillStage = () => {

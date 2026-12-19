@@ -25,7 +25,7 @@ export const heroData = {
       {
         label: "Find a therapist",
         note: "Match with a licensed professional who fits you.",
-        href: `${SITE}/find-a-therapist`,
+        href: "/find-a-therapist",
         icon: "therapist" as const,
         featured: true,
       },

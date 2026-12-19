@@ -4,6 +4,7 @@
 
 import { animated, useSpring, useTrail } from "@react-spring/web";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { UnderLine } from "@/components/ui/arrow-link";
@@ -13,6 +14,9 @@ import { useMenu } from "@/hooks/use-menu";
 import { useMotionOff, useStill } from "@/hooks/use-motion-off";
 import { tween } from "@/hooks/use-reveal";
 import { subscribeToTicker } from "@/lib/animation/ticker";
+
+import { AccountChip } from "./account-chip";
+import { SoundToggle } from "./sound-toggle";
 
 const ITEM = "focus-ring group relative rounded-[0.125rem] font-sans text-body-s font-medium whitespace-nowrap xl:text-body-m";
 
@@ -94,16 +98,26 @@ export const Header = ({ shell }: { shell: ShellData }) => {
     }, () => 0);
   }, [api, motionOff, shell.nav]);
 
-  const NavLink = ({ item, index }: { item: ShellLink; index: number }) => (
+  const pathname = usePathname();
+  const booking = pathname.startsWith("/therapists/") && pathname.endsWith("/book");
+
+  useEffect(() => {
+    if (booking) setMenuOpen(false);
+  }, [booking, setMenuOpen]);
+
+  const NavLink = ({ item, index }: { item: ShellLink; index: number }) => {
+    const here = pathname === item.href;
+    return (
     <animated.li
       style={{ opacity: items[index].opacity, transform: items[index].y.to((v) => `translate3d(0, ${v}px, 0)`) }}
     >
-      <a href={item.href} aria-current={current === item.href ? "true" : undefined} className={`${ITEM} inline-block`}>
+      <a href={item.href} aria-current={here ? "page" : current === item.href ? "true" : undefined} className={`${ITEM} inline-block`}>
         {item.label}
-        <UnderLine current={current === item.href} className="-bottom-1 h-0.5" />
+        <UnderLine current={here || current === item.href} className="-bottom-1 h-0.5" />
       </a>
     </animated.li>
-  );
+    );
+  };
 
   const MenuToggle = (
     <button
@@ -131,6 +145,11 @@ export const Header = ({ shell }: { shell: ShellData }) => {
   );
 
   const paper = !clear || menuOpen;
+  // The logo scrolls to the top on the home page and goes home from any other.
+  const home = pathname === "/";
+
+  // Booking carries its own bar: back, the step title, and the step labels.
+  if (booking) return null;
 
   // Over the hill the bar is clear. Past it, paper, so the purple wordmark has white behind it.
   return (
@@ -149,7 +168,7 @@ export const Header = ({ shell }: { shell: ShellData }) => {
             rounded; at the top-right the edge flares out to the right in a concave curve
             (the ::after fillet, the same radius). */}
         <a
-          href={shell.homeHref}
+          href={home ? shell.homeHref : "/"}
           className="focus-ring relative flex h-full shrink-0 items-center rounded-br-header-logo bg-header-logo pr-page pl-page after:pointer-events-none after:absolute after:top-0 after:left-full after:size-[var(--header-logo-radius)] after:bg-[radial-gradient(circle_at_100%_100%,transparent_var(--header-logo-radius),var(--header-logo-surface)_calc(var(--header-logo-radius)+var(--hairline)))] after:content-['']"
         >
           <Image
@@ -174,10 +193,8 @@ export const Header = ({ shell }: { shell: ShellData }) => {
           className="ml-auto flex items-center gap-4 pr-page md:gap-5"
           style={{ opacity: items[shell.nav.length].opacity }}
         >
-          <a href={shell.signIn.href} className={`${ITEM} hidden lg:inline-block`}>
-            {shell.signIn.label}
-            <UnderLine className="-bottom-1 h-0.5" />
-          </a>
+          <SoundToggle sound={shell.sound} />
+          <AccountChip shell={shell} itemClass={ITEM} underline={<UnderLine className="-bottom-1 h-0.5" />} />
           <a
             href={shell.assessment.href}
             className="focus-ring hidden bg-tomato px-3 py-2 font-sans text-body-s font-medium whitespace-nowrap text-inverse md:inline-block xl:px-4 xl:text-body-m"

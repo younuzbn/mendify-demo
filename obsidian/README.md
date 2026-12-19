@@ -50,6 +50,8 @@ humans and AI agents (Claude Code, Cursor).
 - [[intro]] — the preloader and the first screen's entrance
 - [[shell]] — header and menu
 - [[home-blocks]] — the Calder Venn blocks, their behaviour, and the placeholders still to settle
+- [[find-therapist]] — `/find-a-therapist`: the therapist directory (hero, filters, cards, how it works)
+- [[booking]] — `/login` and `/therapists/[slug]/book`: demo sign-in (WhatsApp code 123456, email, Google) and the five-step booking flow
 - [[components/animation-springs|Spring components catalog]]
 - [[components/common|Common components catalog]]
 - [[hooks]] — custom hooks catalog

@@ -14,14 +14,11 @@ uniform sampler2D uImg, uMask, uWind;
 uniform vec2 uArea, uOff, uSize;
 uniform float uDpr, uT;
 uniform float uAmp, uBreeze, uGust, uCloud;
-uniform vec3 uMul, uScr, uGlowC;
-uniform float uMulA, uScrA, uGlowA;
-uniform vec2 uScrC, uScrH;
-uniform float uScrR, uSy, uSx, uDot, uPow, uDark, uNoise, uStars;
-uniform sampler2D uVid;
-uniform vec2 uVidFit;
-uniform float uCurve, uScan, uLines, uVig, uBloom, uSkyTint, uSpill;
-uniform vec3 uSpillC;
+uniform vec3 uMul, uScr;
+uniform float uMulA, uScrA, uStars;
+uniform sampler2D uFlo;
+uniform vec4 uFloBox;
+uniform float uFloRoot, uFloAmp, uFloCut;
 const vec2 IMG = vec2(1536.0, 1024.0);
 const float TAU = 6.2831853;
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -52,52 +49,21 @@ void main(){
   vec3 col = texture2D(uImg, suv).rgb;
   col *= 1.0 + grass * mix(0.35, 1.0, depth) * (0.075 * gShape * step(0.001, uGust) + 0.045 * min(abs(field), 1.0));
 
-  /* the tube */
-  vec2 sp = ip - uScrC;
-  vec2 q = abs(sp) - (uScrH - uScrR);
-  float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uScrR;
-  float aa = 0.9 / k;
-  float inside = smoothstep(aa, -aa, sd);
-  float emit = 0.0;                                                             /* how much of this pixel is the glowing picture */
-  float sheen = 0.07 * smoothstep(0.2, -0.9, sp.x / uScrH.x + sp.y / uScrH.y) + 0.03 * smoothstep(-0.2, -1.0, sp.y / uScrH.y);
-  if (inside > 0.0) {
-    vec3 src = col;
-    vec2 s2 = vec2(max(uSx, 0.0015), max(uSy, 0.0015));
-    /* the picture: the clip on a curved tube — it squashes with the beam when the set switches off */
-    vec2 qc = (sp / uScrH) / s2;
-    vec2 qd = qc * (1.0 + qc.yx * qc.yx * uCurve);
-    vec3 lit = texture2D(uVid, clamp(0.5 + qd * 0.5 * uVidFit, 0.002, 0.998)).rgb;
-    lit += max(lit - 0.55, 0.0) * uBloom * 1.6;
-    lit *= 1.0 - uScan * (0.5 + 0.5 * cos(qd.y * uLines * 3.14159));
-    lit *= 1.0 - uVig * smoothstep(0.3, 2.0, dot(qd, qd));
-    lit += sheen * 0.9 + src * 0.05;                                            /* the glass still reflects the sky */
-    float squash = clamp(1.0 - uSy, 0.0, 1.0);
-    lit = mix(lit, vec3(0.88, 0.96, 1.0), clamp(squash * 1.15, 0.0, 1.0)) * (1.0 + squash * 0.7);
-    float n = hash(floor(p * 0.8) + floor(uT * 24.0)) - 0.5;   /* quiet static */
-    float band = exp(-pow((sp.y / uScrH.y - (fract(uT / 4.0) * 2.8 - 1.4)) / 0.22, 2.0));
-    lit += uPow * uNoise * (n * 0.035 + band * 0.03);
-    vec2 lh = uScrH * s2;
-    float e = max(aa, 1.2);
-    float litM = max(smoothstep(lh.x + e, lh.x - e, abs(sp.x)) * smoothstep(lh.y + e, lh.y - e, abs(sp.y)), step(0.999, min(uSy, uSx)));
-    float halo = smoothstep(lh.x + 9.0, lh.x - 2.0, abs(sp.x)) * smoothstep(lh.y + 7.0, lh.y - 1.0, abs(sp.y));
-    vec3 dark = vec3(0.07, 0.085, 0.085) + src * 0.08 + sheen;
-    float r = length(sp) / 3.2;
-    float dotv = uDot * (exp(-r * r) * 1.4 + exp(-r * 0.55) * 0.22);
-    vec3 scr = mix(dark, lit, litM) + vec3(0.55, 0.78, 1.0) * halo * squash * 0.22 * (1.0 - litM) + vec3(0.86, 0.95, 1.0) * dotv;
-    scr = mix(scr, dark, uDark);
-    col = mix(col, scr, inside);
-    emit = inside * litM * (1.0 - uDark) * max(uPow, squash);
+  /* the mimosa clump: a sharper sprite over the crest that bends from its root in a small
+     wind (two slow waves, phase by x so the plants don't move as one, plus the wind field) */
+  vec2 fq = (ip - uFloBox.xy) / uFloBox.zw;
+  if (fq.x > -0.02 && fq.x < 1.02 && fq.y > 0.0 && fq.y < 1.0) {
+    float hgt = clamp((uFloRoot - ip.y) / (uFloRoot - uFloBox.y - 40.0), 0.0, 1.0);
+    float bend = pow(hgt, 1.6);
+    float sway = uFloAmp * (sin(uT * TAU / 4.0 + ip.x * 0.045) + 0.4 * sin(uT * TAU / 2.0 + ip.x * 0.11 + 1.3)) + D * 1.8;
+    vec4 f = texture2D(uFlo, vec2(fq.x - sway * bend / uFloBox.z, fq.y + abs(sway) * bend * 0.06 / uFloBox.w));
+    f *= smoothstep(uFloCut - 6.0, uFloCut, ip.x);                              /* clear of the copy */
+    col = col * (1.0 - f.a) + f.rgb;                                           /* premultiplied */
   }
 
-  /* sky tints (Figma: multiply, then screen), then the night glow of the tube */
-  float tk = 1.0 - emit * (1.0 - uSkyTint);                                    /* the picture glows: it takes less of the tint */
-  col = mix(col, col * uMul, uMulA * tk);
-  col = mix(col, 1.0 - (1.0 - col) * (1.0 - uScr), uScrA * tk);
-  float spill = uSpill * uPow * (1.0 - uDark) * (1.0 - inside) * exp(-max(sd, 0.0) / 7.0) * step(-2.0, sd);
-  col = mix(col, 1.0 - (1.0 - col) * (1.0 - uSpillC), spill);
-  vec2 gq = sp / vec2(92.0, 70.0);
-  float g = uGlowA * max(uPow, uDot * 0.5) * (1.0 - uDark) * exp(-dot(gq, gq) * 1.15);
-  col = mix(col, 1.0 - (1.0 - col) * (1.0 - uGlowC), g);
+  /* sky tints (Figma: multiply, then screen) */
+  col = mix(col, col * uMul, uMulA);
+  col = mix(col, 1.0 - (1.0 - col) * (1.0 - uScr), uScrA);
   /* stars (night after "Go offline"): sparse, ~1 px, slow twinkle, fading toward the horizon */
   if (uStars > 0.0) {
     vec2 sc = ip / 24.0, ci = floor(sc), cf = fract(sc) - 0.5;

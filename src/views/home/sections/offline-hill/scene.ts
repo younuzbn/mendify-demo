@@ -6,25 +6,15 @@ import { createDrawGate, createFrameClock } from "@/lib/scene/per-frame";
 import { releaseContext } from "@/lib/scene/webgl-context";
 
 import { hillBridge } from "./bridge";
-import { HILL_FRAME, HILL_SCREEN } from "./frame";
+import { HILL_FRAME } from "./frame";
 import { HILL_FS, HILL_VS } from "./shaders";
 const GX = 48;
 const GY = 28;
 /** Cover scale of this photo on a 1440-wide frame (1440 / 1536). */
 const COVER_AT_1440 = 0.9375;
 
-const WIND = { radius: 240, amp: 11, gain: 1, tension: 120, friction: 5.5, breeze: 0.2, gust: 0.6, clouds: 5, seeds: 5 };
-const TV = { ...HILL_SCREEN, collapseY: 0.02, noise: 1 };
-const SCREEN = {
-  zoom: 1.08,
-  curve: 0.09,
-  scanlines: 0.1,
-  linePx: 3,
-  vignette: 0.45,
-  bloom: 0.35,
-  skyTint: 0.35,
-  spill: 0.22,
-};
+/** `mimosa`: how far the flower heads sway, in photo px. */
+const WIND = { radius: 240, amp: 11, gain: 1, tension: 120, friction: 5.5, breeze: 0.2, gust: 0.6, clouds: 5, seeds: 5, mimosa: 3.2 };
 const NIGHT = { delayMs: 260, fallS: 2.8, riseS: 2.2, stars: 0.85, seedSpeed: 0.35 };
 
 /** Plate colours live in globals.css. Read at mount so the shader stays on the tokens. */
@@ -39,17 +29,14 @@ const plateColor = (name: string): string => {
   return `#${body[0]}${body[0]}${body[1]}${body[1]}${body[2]}${body[2]}`;
 };
 
-let golden: Look = { multiply: "", multiplyAlpha: 0.55, screen: "", screenAlpha: 0.15, glow: 0 };
-let nightSky: Look = { multiply: "", multiplyAlpha: 0.9, screen: "", screenAlpha: 0, glow: 0 };
+let golden: Look = { multiply: "", multiplyAlpha: 0.55, screen: "", screenAlpha: 0.15 };
+let nightSky: Look = { multiply: "", multiplyAlpha: 0.9, screen: "", screenAlpha: 0 };
 let groundHex = "";
-let tubeGlow = "";
-let spillHex = "";
 
 const UNIFORMS = [
   "uImg", "uMask", "uWind", "uArea", "uOff", "uSize", "uDpr", "uT",
-  "uAmp", "uBreeze", "uGust", "uCloud", "uMul", "uScr", "uGlowC", "uMulA", "uScrA", "uGlowA",
-  "uScrC", "uScrH", "uScrR", "uSy", "uSx", "uDot", "uPow", "uDark", "uNoise",
-  "uVid", "uVidFit", "uCurve", "uScan", "uLines", "uVig", "uBloom", "uSkyTint", "uSpill", "uSpillC", "uStars",
+  "uAmp", "uBreeze", "uGust", "uCloud", "uMul", "uScr", "uMulA", "uScrA", "uStars",
+  "uFlo", "uFloBox", "uFloRoot", "uFloAmp", "uFloCut",
 ] as const;
 
 type Uniform = (typeof UNIFORMS)[number];
@@ -59,7 +46,6 @@ interface Sky {
   mulA: number;
   scr: [number, number, number];
   scrA: number;
-  glow: number;
   stars: number;
 }
 
@@ -68,14 +54,12 @@ interface Look {
   multiplyAlpha: number;
   screen: string;
   screenAlpha: number;
-  glow: number;
 }
 
 export interface HillMedia {
   hill: string;
   mask: string;
-  video: string;
-  poster: string;
+  mimosa: { src: string; x: number; y: number; w: number; h: number; root: number; gaps: readonly number[] };
 }
 
 export interface HillHandle {
@@ -116,53 +100,11 @@ const pot = (image: CanvasImageSource, w: number, h: number): HTMLCanvasElement 
   return canvas;
 };
 
-interface Osc {
-  x: number;
-  v: number;
-  target: number;
-  k: number;
-  c: number;
-  step(dt: number): void;
-  to(value: number): void;
-  jump(value: number): void;
-}
-
-const osc = (from: number, k: number, c: number): Osc => {
-  const s: Osc = {
-    x: from,
-    v: 0,
-    target: from,
-    k,
-    c,
-    step(dt) {
-      const n = Math.max(1, Math.ceil(dt * 240));
-      const h = dt / n;
-      for (let i = 0; i < n; i++) {
-        s.v += (-s.k * (s.x - s.target) - s.c * s.v) * h;
-        s.x += s.v * h;
-      }
-      if (Math.abs(s.v) < 1e-3 && Math.abs(s.x - s.target) < 1e-4) {
-        s.x = s.target;
-        s.v = 0;
-      }
-    },
-    to(value) {
-      s.target = value;
-    },
-    jump(value) {
-      s.x = s.target = value;
-      s.v = 0;
-    },
-  };
-  return s;
-};
-
 const skyOf = (look: Look, stars: number): Sky => ({
   mul: hex3(look.multiply),
   mulA: look.multiplyAlpha,
   scr: hex3(look.screen),
   scrA: look.screenAlpha,
-  glow: look.glow,
   stars,
 });
 
@@ -173,7 +115,6 @@ const lerpSky = (a: Sky, b: Sky, t: number): Sky => {
     mulA: l(a.mulA, b.mulA),
     scr: [l(a.scr[0], b.scr[0]), l(a.scr[1], b.scr[1]), l(a.scr[2], b.scr[2])],
     scrA: l(a.scrA, b.scrA),
-    glow: l(a.glow, b.glow),
     stars: l(a.stars, b.stars),
   };
 };
@@ -213,22 +154,20 @@ const seedSvg = (): string => {
 
 /**
  * The hill plate: grass bends around the pointer, a gust crosses every 6 s,
- * and the television collapses when the visitor goes offline. Draws only
+ * and the sky falls to night and rises to golden hour. Draws only
  * while the plate is on screen. Desktop gates the draw at ~60 fps; the
  * springs still step every tick. Context loss is recovered in plate.tsx
  * (keepSceneAlive + watchContext).
  */
 export const createHillScene = async (container: HTMLElement, media: HillMedia): Promise<HillHandle> => {
-  const [hillImg, maskImg, posterImg] = await Promise.all([
+  const [hillImg, maskImg, mimosaImg] = await Promise.all([
     loadImage(media.hill),
     loadImage(media.mask),
-    loadImage(media.poster).catch(() => null),
+    loadImage(media.mimosa.src).catch(() => null),
   ]);
-  golden = { multiply: plateColor("--hill-ember"), multiplyAlpha: 0.55, screen: plateColor("--hill-glow"), screenAlpha: 0.15, glow: 0 };
-  nightSky = { multiply: plateColor("--hill-night"), multiplyAlpha: 0.9, screen: plateColor("--hill-void"), screenAlpha: 0, glow: 0 };
+  golden = { multiply: plateColor("--hill-ember"), multiplyAlpha: 0.55, screen: plateColor("--hill-glow"), screenAlpha: 0.15 };
+  nightSky = { multiply: plateColor("--hill-night"), multiplyAlpha: 0.9, screen: plateColor("--hill-void"), screenAlpha: 0 };
   groundHex = plateColor("--hill-earth");
-  tubeGlow = plateColor("--hill-tube");
-  spillHex = plateColor("--hill-spill");
 
   const canvas = document.createElement("canvas");
   canvas.className = "pointer-events-none absolute inset-0 size-full";
@@ -316,24 +255,25 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
+  // The mimosa sprite, premultiplied so its soft edges filter cleanly. A missing
+  // sprite leaves a clear 1 × 1 texture: the hill still draws.
   gl.activeTexture(gl.TEXTURE3);
-  const texVid = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, texVid);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  let picAspect = 4 / 3;
-  if (posterImg) {
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, posterImg);
-    picAspect = posterImg.naturalWidth / posterImg.naturalHeight;
-  } else {
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([40, 30, 60, 255]));
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  if (mimosaImg) makeTex(mimosaImg, false);
+  else {
+    const empty = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, empty);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
   }
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+
   gl.uniform1i(U.uImg, 0);
   gl.uniform1i(U.uMask, 1);
   gl.uniform1i(U.uWind, 2);
-  gl.uniform1i(U.uVid, 3);
+  gl.uniform1i(U.uFlo, 3);
+  gl.uniform4f(U.uFloBox, media.mimosa.x, media.mimosa.y, media.mimosa.w, media.mimosa.h);
+  gl.uniform1f(U.uFloRoot, media.mimosa.root);
+  gl.uniform1f(U.uFloAmp, WIND.mimosa);
 
   const section = container.closest("section");
   const geo = { w: 1, h: 1, ox: 0, oy: 0, sw: 1, sh: 1, s: 1 };
@@ -467,13 +407,6 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
     return wind[j * GX + i];
   };
 
-  const sY = osc(1, 210, 20);
-  const sX = osc(1, 210, 20);
-  const sDot = osc(0, 280, 120);
-  const sPow = osc(1, 210, 20);
-  const tube = { sy: 1, sx: 1, dot: 0, pow: 1, dark: 0 };
-  let tubeOn = true;
-  let tubeSleeping = false;
   let timers: number[] = [];
   const clearTimers = () => {
     timers.forEach((id) => window.clearTimeout(id));
@@ -523,9 +456,6 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
     });
   };
 
-  let video: HTMLVideoElement | null = null;
-  let vidFresh = false;
-  let wantPlay = false;
   let loopT = 0;
   let frameCount = 0;
   let running = true;
@@ -534,38 +464,6 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
   let needDraw = true;
   let lastPointer: { x: number; y: number; id: number } | null = null;
   let lastScroll = window.scrollY;
-
-  const videoEl = document.createElement("video");
-  videoEl.muted = true;
-  videoEl.defaultMuted = true;
-  videoEl.loop = true;
-  videoEl.playsInline = true;
-  videoEl.preload = "auto";
-  videoEl.setAttribute("muted", "");
-  videoEl.setAttribute("playsinline", "");
-  videoEl.setAttribute("aria-hidden", "true");
-  const onFrame = () => {
-    vidFresh = true;
-    if (video === videoEl && videoEl.requestVideoFrameCallback) videoEl.requestVideoFrameCallback(onFrame);
-  };
-  if (videoEl.requestVideoFrameCallback) videoEl.requestVideoFrameCallback(onFrame);
-  else videoEl.addEventListener("timeupdate", () => { vidFresh = true; });
-  videoEl.addEventListener("loadeddata", () => { vidFresh = true; needDraw = true; });
-  videoEl.addEventListener("error", () => {
-    video = null;
-    needDraw = true;
-  });
-  videoEl.src = media.video;
-  video = videoEl;
-
-  const syncVideo = () => {
-    if (!video) return;
-    const play = visible && !document.hidden && tubeOn && !tubeSleeping;
-    if (play === wantPlay && (play ? !video.paused : video.paused)) return;
-    wantPlay = play;
-    if (play) void video.play().catch(() => {});
-    else video.pause();
-  };
 
   const drawNow = () => {
     if (gl.isContextLost()) return;
@@ -585,41 +483,8 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
     gl.uniform1f(U.uMulA, sky.cur.mulA);
     gl.uniform3fv(U.uScr, sky.cur.scr);
     gl.uniform1f(U.uScrA, sky.cur.scrA);
-    gl.uniform3fv(U.uGlowC, hex3(tubeGlow));
-    gl.uniform1f(U.uGlowA, sky.cur.glow);
     gl.uniform1f(U.uStars, sky.cur.stars);
-    gl.uniform2f(U.uScrC, TV.x, TV.y);
-    gl.uniform2f(U.uScrH, TV.halfW, TV.halfH);
-    gl.uniform1f(U.uScrR, TV.radius);
-    gl.uniform1f(U.uSy, tube.sy);
-    gl.uniform1f(U.uSx, tube.sx);
-    gl.uniform1f(U.uDot, tube.dot);
-    gl.uniform1f(U.uPow, tube.pow);
-    gl.uniform1f(U.uDark, tube.dark);
-    gl.uniform1f(U.uNoise, TV.noise);
-    if (video && vidFresh && video.readyState >= 2 && video.videoWidth) {
-      vidFresh = false;
-      gl.activeTexture(gl.TEXTURE3);
-      gl.bindTexture(gl.TEXTURE_2D, texVid);
-      try {
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
-        picAspect = video.videoWidth / video.videoHeight;
-      } catch {
-        video = null;
-      }
-    }
-    const scrAspect = TV.halfW / TV.halfH;
-    const fx = scrAspect < picAspect ? scrAspect / picAspect : 1;
-    const fy = scrAspect < picAspect ? 1 : picAspect / scrAspect;
-    gl.uniform2f(U.uVidFit, fx / SCREEN.zoom, fy / SCREEN.zoom);
-    gl.uniform1f(U.uCurve, SCREEN.curve);
-    gl.uniform1f(U.uScan, SCREEN.scanlines);
-    gl.uniform1f(U.uLines, Math.max(24, Math.round((2 * TV.halfH * geo.s * dpr) / SCREEN.linePx)));
-    gl.uniform1f(U.uVig, SCREEN.vignette);
-    gl.uniform1f(U.uBloom, SCREEN.bloom);
-    gl.uniform1f(U.uSkyTint, SCREEN.skyTint);
-    gl.uniform1f(U.uSpill, SCREEN.spill);
-    gl.uniform3fv(U.uSpillC, hex3(spillHex));
+    gl.uniform1f(U.uFloCut, hillBridge.mimosaCut);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     frameCount += 1;
     needDraw = false;
@@ -643,20 +508,12 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
     stepSky(dt);
     loopT = (loopT + dt) % 12;
     stepWind(dt);
-    sY.step(dt);
-    sX.step(dt);
-    sDot.step(dt);
-    sPow.step(dt);
-    tube.sy = sY.x;
-    tube.sx = sX.x;
-    tube.dot = Math.max(0, sDot.x);
-    tube.pow = Math.max(0, Math.min(1, sPow.x));
     placeSeeds(dt);
     if (gate.shouldDraw(dt) || needDraw) drawNow();
     if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
 
-  /** Night at 0, golden hour at 1. The tube opens with the sky. One direction. */
+  /** Night at 0, golden hour at 1. One direction. */
   const applyDawn = (amount: number) => {
     const u = Math.min(1, Math.max(0, amount));
     const e = u * u * (3 - 2 * u);
@@ -668,17 +525,6 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
     skyName = u >= 1 ? "golden" : "offline";
     night = u < 0.85;
     paintGround();
-    sY.jump(TV.collapseY + (1 - TV.collapseY) * e);
-    sX.jump(e);
-    sPow.jump(e);
-    sDot.jump(0);
-    tube.sy = sY.x;
-    tube.sx = sX.x;
-    tube.pow = sPow.x;
-    tube.dot = 0;
-    tubeOn = e > 0.45;
-    tubeSleeping = e < 0.08;
-    syncVideo();
     needDraw = true;
     wake();
   };
@@ -687,29 +533,15 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
     if (!off && rose) return;
     rose = !off;
     clearTimers();
-    tubeSleeping = false;
     if (off) {
-      tubeOn = false;
-      sPow.to(0);
-      sY.to(TV.collapseY);
-      timers.push(window.setTimeout(() => { sDot.jump(1); sX.to(0); }, 190));
-      timers.push(window.setTimeout(() => sDot.to(0), 330));
       timers.push(window.setTimeout(() => {
         night = true;
         setSky("offline", false, NIGHT.fallS);
         wake();
       }, NIGHT.delayMs));
-      timers.push(window.setTimeout(() => { tubeSleeping = true; syncVideo(); }, 650));
     } else {
-      tubeOn = true;
       night = false;
       setSky("golden", false, NIGHT.riseS);
-      sDot.jump(Math.max(tube.dot, 0.9));
-      sDot.to(0);
-      if (tube.sx < 0.08) sY.jump(TV.collapseY);
-      sX.to(1);
-      timers.push(window.setTimeout(() => { sY.to(1); sPow.to(1); }, tube.sx < 0.5 ? 170 : 0));
-      syncVideo();
     }
     wake();
   };
@@ -748,7 +580,6 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
     wake();
   };
   const onVisibility = () => {
-    syncVideo();
     if (document.hidden) {
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
@@ -764,7 +595,6 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
 
   const io = new IntersectionObserver(([entry]) => {
     visible = entry?.isIntersecting ?? false;
-    syncVideo();
     if (visible) wake();
     else {
       if (raf) cancelAnimationFrame(raf);
@@ -813,10 +643,6 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
       section?.removeEventListener("pointerdown", onDown);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
-      videoEl.pause();
-      videoEl.removeAttribute("src");
-      videoEl.load();
-      video = null;
       delete container.dataset.gl;
       section?.style.removeProperty("--hill-earth");
       seedsEl.remove();

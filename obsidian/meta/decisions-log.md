@@ -17,6 +17,61 @@ Template: [[templates/adr-note]].
 
 ---
 
+## ADR-0045 — Sign-in and booking are a client-side demo, not indexed
+
+- **Date:** 2026-12-19 · **Status:** accepted (owner asked for it)
+- **Context:** the owner wants mendify.in's sign-in and booking flow designed
+  in this site's look, with the WhatsApp code fixed at 123456, any email and
+  password accepted, and Google sign-in — before any backend exists.
+- **Decision:** a demo session in localStorage (`use-session.ts`), sign-in at
+  `/login`, booking at `/therapists/[slug]/book` (static per therapist). Slots
+  are a stable hash, the hold is a timer in the tab, checkout takes no money.
+  Every demo shortcut is marked in code and on the page. Both routes are
+  `noIndex` with no robot pair (nothing behind sign-in for a crawler); `/login`
+  is in `ROUTES` with `indexable: false`.
+- **Consequences:** not safe for real users: anyone can "sign in" as anyone,
+  and nothing is stored on a server. Before launch replace the session with
+  real auth (`supabase-auth`), the slots and hold with the booking API, and
+  payment with server-side Razorpay / Stripe. The UI can stay. See [[booking]].
+- **Amended 2026-12-19 (owner):** the flow went from five steps to two —
+  *Choose a time* and *Confirm and pay* — because five felt long and each
+  needed scrolling. The live ticket now does the review step's job. On desktop
+  the page is one screen (`h-dvh`), with calendar and photo heights following
+  the screen's height; only the step body may scroll inside on a very short
+  screen.
+- **Amended again 2026-12-19 (owner: policies cropped, card scrolled):** step
+  fields carry their label inside the box and show errors in its place
+  (`<Field inside>`), and a site-wide `short:` variant (desktop, height
+  < 43.75 rem) lets one-screen blocks tighten on short laptops. Chosen over
+  shrinking the whole page with `zoom`, which would blur text and scale the
+  header too. Measured: no scroll from 1024×600 to 1920×969, all errors shown.
+
+## ADR-0044 — Find a therapist is its own static route with a robot pair and in-browser filters
+
+**Date:** 2026-12-19 · **Status:** accepted
+
+**Context.** The owner asked for our own version of mendify.in/find-a-therapist in the home page's look. Until now the site had one animated route (`/`). The directory needs filters, while routes must stay static (no `headers()` / `searchParams` in a page) and crawlers must read every therapist without motion.
+
+**Decision.** `/find-a-therapist` is a static route. The whole list (48) ships in the page as mock data, and the filters run in a client leaf (`directory.tsx`) with plain React state, not URL search params, which would make the route dynamic. Crawlers get `/robot-view/find-a-therapist` through `src/proxy.ts` (`ANIMATED` list), with every card rendered at rest. The page reuses the home's strip, closing wash and footer instead of new versions; its therapist card is its own (`therapist-card.tsx`), so the directory doesn't repeat the home Experts block, and the hero has no photo: the home's wash with a fanned stack of real therapist cards (the owner turned down a photo hero). The WebGL hill stays on the home page only.
+
+**Consequences.** Filters are not shareable by URL. If that is wanted, read `useSearchParams` in the client leaf (inside a Suspense boundary with a real fallback), never in the page. When the booking API arrives, the list becomes fetched data (revalidated), not a per-request render. Another animated route joins `ANIMATED` and gets its own robot page.
+
+---
+
+## ADR-0043 — Hill flowers are a sprite the plate draws, not pixels in the photo
+
+**Date:** 2026-12-19 · **Status:** accepted
+
+**Context.** The TV was painted out of the hill photo and mimosa pudica (the brand flower) painted in its place. Baked into the 1536 px photo, the flowers were upscaled 2–4× on a retina screen and compressed with the photo: the owner found them "very low quality", and they couldn't move.
+
+**Decision.** The photo stays flower-free. The clump is a transparent sprite (`public/assets/offline-hill/mimosa.webp`, 4× the photo's detail), placed in photo px from `offlineHillData.media.mimosa`. The WebGL plate samples it as a premultiplied texture over the photo, before the sky tints, and bends it from its root row (`root`) with two slow waves plus the wind field, so the cursor and gusts move it. The still (reduced motion, robot form, before the plate) shows the same sprite as an `<img>` in a CSS cover box (`container-type: size`, `max(100cqw, 100cqh × 1.5)`), under the night and golden veils.
+
+*Amended the same day:* the clump widened to twelve flowers, and because the layout scales and the photo is cover-fitted, a fixed breakpoint couldn't keep the left-hand ones off the copy (1024 × 768 and 1280 × 1024 both collided). The plate measures the copy's line ends in the flower rows and hides plants left of them, snapped to the gaps between plants.
+
+**Consequences.** Something added to the hill later goes in as a sprite the same way, not into `hill.webp`, so it stays sharp and can move. The sprite's box and `root` must match the artwork. Its sway is time-based in the shader (`uT`, periods dividing the 12 s loop), so it runs only while the plate draws, and never with motion off.
+
+---
+
 ## ADR-0042 — Clinic map: Embed API `view` mode with our own pin, not the Maps JavaScript API
 
 **Date:** 2026-12-14 · **Status:** accepted (revisit if billing is enabled)

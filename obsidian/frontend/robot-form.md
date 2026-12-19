@@ -32,8 +32,9 @@ audits text that people's runs sample mid-reveal. *Rule* (10+ sites).
 | File | Role |
 |------|------|
 | `src/utils/bot-ua.ts` | `BOT_UA` + `isBotUserAgent(ua)` — the one list (search, AI crawlers, lab tools) |
-| `src/proxy.ts` | bot on `/` → **rewrite** to `/robot-view`; a person on `/robot-view` → redirect `/` |
+| `src/proxy.ts` | bot on `/` → **rewrite** to `/robot-view`; bot on an `ANIMATED` route (`/find-a-therapist`) → `/robot-view/<route>`; a person on any `/robot-view…` path → redirect to the route without it |
 | `src/app/robot-view/page.tsx` | `<HomeView robot />` — inherits the root metadata, so its canonical is `/` |
+| `src/app/robot-view/find-a-therapist/page.tsx` | `<FindTherapistView robot />` — exports the human route's metadata (canonical `/find-a-therapist`) |
 | `src/app/robots.ts` | `disallow: /robot-view` (the duplicate path; `/` is still crawled) |
 | `src/components/common/robot-view.tsx` | `RobotProvider` / `useRobot()`, `<RobotView/>` (sets `skipAnimation`, renders `<meta name="x-robot-view">`), `isRobotView()` |
 | `src/components/common/robot-spring.tsx` | `<Spring>` that renders its `to` state on the robot form (a `mode="always"` toggle rests where `enabled` says — closed menus stay closed) |
@@ -113,3 +114,7 @@ not swapped to a `robot-*` twin; the JS bundle is the same for both forms.
 ## Related
 
 [[seo-metadata]] · [[animation-system]] · [[routing]] · [[components/common]]
+
+## Routes with no robot pair (2026-12-19)
+
+`/login` and `/therapists/[slug]/book` are `noIndex` and sit behind sign-in, so the proxy does not rewrite them and they have no `/robot-view/…` twin (ADR-0045, [[booking]]).

@@ -37,6 +37,7 @@ components — don't call them directly unless extending the engine.
 | `useScrollLock` | `use-scroll-lock.ts` | Locks the page (Lenis + native) while a flag is true — one-screen layouts, menus, modals. See [[smooth-scroll]] |
 | `useIntro` | `use-intro.ts` | The first-load intro: `phase` (`loading` → `done`) and `held` (the hill photo has painted; the hero holds its clip until the count ends). The hill stays visible. See [[intro]] |
 | `useMenu` | `use-menu.ts` | The site menu's open state (header toggle ↔ menu panel) — see [[shell]] |
+| `useSound` | `use-sound.ts` | Background music: one shared looping `Audio`, `muted` (saved in localStorage) and `playing`. `start()` must run inside a user gesture — see [[shell]] → Background music |
 
 > [!note] Shared render loop
 > Loop-based hooks (`useLoop`, `useResizeLoop`, `useLoopInView`, the trigger
@@ -58,3 +59,9 @@ presentational components. Use [[templates/hook-note]] to document it here.
 ## Related
 
 [[animation-system]] · [[smooth-scroll]] · [[utils]]
+
+## `use-session.ts` — demo sign-in
+
+`useSession` (zustand, persisted to localStorage, `skipHydration`),
+`useSessionReady()` and `safeRedirect()`. ⚠️ Not authentication: see
+[[booking]] → "Demo session".

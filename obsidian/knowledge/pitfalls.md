@@ -1,6 +1,6 @@
 ---
 tags: [knowledge, pitfalls, performance, stable]
-updated: 2026-11-17
+updated: 2026-12-19
 ---
 
 # Pitfalls
@@ -212,6 +212,13 @@ did work are in [[fix-catalog]]; how to add to either: [[knowledge/README]].
 
 ## 4. Code traps
 
+- **A `div` directly under `main` shrinks to its content in a flex column.**
+  `globals.css` caps `main > div` at 1920 and sets `margin-inline: auto`. In a
+  column flex `main`, those auto margins cancel stretch, so the block becomes
+  as wide as its contents. On the booking page at 1440 that read as 227 px
+  side gaps and a 986 px column instead of the 80 px / 1280 px `max-w-7xl`
+  layout. Give the child `w-full` (or `data-bleed`). Caught by measuring the
+  rendered box, not by looking at the class list. *Observed (1).*
 - **A looping spring freezes the page under `skipAnimation`.** `loop: true` (or an
   `await`-spring `while` loop) completes each leg instantly and never yields —
   `PAGE_HUNG`. `skipAnimation` is on for the robot form **and every visitor with

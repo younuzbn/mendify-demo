@@ -24,7 +24,7 @@ const Arrow = ({ className = "" }: { className?: string }) => (
 /**
  * One therapist (the chosen "Stat" design). A hairline box on surface, led by
  * a round portrait and, at the right, the years in a small paper tag; the name,
- * role and fee; six focuses in two columns; the voice intro (play + wave);
+ * role and fee; the next open slot; six focuses in two columns; the voice intro (play + wave);
  * then Book a session and Profile. Cards in a row share a height; the footer
  * sits at the bottom.
  */
@@ -48,6 +48,17 @@ export const ExpertCard = ({ expert }: { expert: Expert }) => {
         <a href={expert.profileHref} className="focus-ring">{expert.name}</a>
       </h3>
       <p className="mt-1 font-sans text-body-s text-muted">{title} · {expert.fee}</p>
+      <p className="mt-3 flex items-center gap-2 font-sans text-body-s">
+        <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${expert.next ? "bg-tomato" : "bg-line"}`} />
+        {expert.next ? (
+          <>
+            <span className="text-muted">{L.next}</span>
+            <span className="font-medium">{expert.next}</span>
+          </>
+        ) : (
+          <span className="text-muted">{L.noSlot}</span>
+        )}
+      </p>
       <p className="mt-4 font-mono text-label text-muted uppercase">{L.worksWith}</p>
       <ul className="mt-2 grid list-none grid-cols-2 gap-x-3 gap-y-1 p-0">
         {expert.focuses.slice(0, 6).map((focus) => (
@@ -60,10 +71,14 @@ export const ExpertCard = ({ expert }: { expert: Expert }) => {
       <div className="mt-auto pt-5">
         <VoiceLine name={expert.name} label={L.voice} playLabel={L.play} pauseLabel={L.pause} />
         <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
-          <a href={expert.bookHref} className="focus-ring inline-flex items-center gap-2 font-sans text-body-s font-medium text-tomato">
-            {L.book}
-            <Arrow className={`transition-transform ${EASE} group-hover:translate-x-0.5`} />
-          </a>
+          {expert.next ? (
+            <a href={expert.bookHref} className="focus-ring inline-flex items-center gap-2 font-sans text-body-s font-medium text-tomato">
+              {L.book}
+              <Arrow className={`transition-transform ${EASE} group-hover:translate-x-0.5`} />
+            </a>
+          ) : (
+            <span />
+          )}
           <a href={expert.profileHref} aria-label={`${L.profile}: ${expert.name}`} className="focus-ring font-sans text-body-s font-medium underline underline-offset-4">
             {L.profile}
           </a>

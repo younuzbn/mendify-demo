@@ -69,6 +69,22 @@ export const ROUTES = [
     priority: 1,
   },
   {
+    path: "/find-a-therapist",
+    label: "Find a Therapist",
+    summary:
+      "Every Mendify psychologist, counsellor and psychiatrist, filterable by concern, language, experience and open times, with fees and booking.",
+    indexable: true,
+    updated: "2026-12-19",
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    path: "/login",
+    label: "Sign in",
+    summary: "Sign in with WhatsApp, email or Google to book a session.",
+    indexable: false,
+  },
+  {
     path: "/privacy-policy",
     label: "Privacy Policy",
     summary:

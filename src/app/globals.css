@@ -15,6 +15,8 @@
   --raw-color-brand: #5c4476;
   --raw-color-pink: #ffade2;
   --raw-color-riso-blue: #3255ff;
+  --raw-color-alert: #b42318;
+  --raw-color-ok: #1f7a4d;
   /* Offline Hill (GetLayers): the dusk plate above the hero. */
   --raw-color-hill-shade: #0f2440;
   --raw-color-hill-field: #5e8fd0;
@@ -23,8 +25,6 @@
   --raw-color-hill-earth: #3c3d31;
   --raw-color-hill-glow: #ffd9a0;
   --raw-color-hill-night: #14204a;
-  --raw-color-hill-spill: #ff9f7a;
-  --raw-color-hill-tube: #9ed4ff;
   --raw-color-hill-void: #000000;
   --raw-opacity-hill-veil: 0.55;
   --raw-opacity-hill-wash: 0.15;
@@ -32,6 +32,8 @@
   --raw-filter-hill-seed: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.45));
   /* Cutout portraits: a soft contact shadow that follows the alpha. */
   --raw-filter-pop: drop-shadow(0 16px 14px rgb(17 17 17 / 0.22));
+  /* Floating cards (the find-a-therapist hero stack): a soft, long lift. */
+  --raw-shadow-lift: 0 28px 48px -28px rgb(17 17 17 / 0.32), 0 2px 6px rgb(17 17 17 / 0.06);
 
   --raw-duration-fast: 150ms;
   --raw-duration-normal: 250ms;
@@ -168,8 +170,6 @@
   --raw-space-hill-legal: 1.5rem;
   --raw-space-hill-bar: 3rem;
   --raw-space-hill-blade: 0.625rem;
-  /* The mark on the television glass, as a share of the glass width. */
-  --raw-size-hill-mark: 54%;
   --raw-space-strip: 4rem; /* 64 */
   --raw-border-hairline: 1px;
   --raw-border-focus: 2px;
@@ -194,6 +194,9 @@
   --blue: var(--raw-color-riso-blue);
   --inverse: var(--raw-color-paper);
   --focus-ring: var(--raw-color-riso-blue);
+  /* Form feedback: a wrong code or a missing field; a confirmed booking. */
+  --alert: var(--raw-color-alert);
+  --ok: var(--raw-color-ok);
   --menu-surface: var(--raw-color-paper);
   /* The white panel behind the header logo, rounded at its bottom-right corner only. */
   --header-logo-surface: var(--raw-color-paper);
@@ -209,8 +212,6 @@
   --hill-earth: var(--raw-color-hill-earth);
   --hill-glow: var(--raw-color-hill-glow);
   --hill-night: var(--raw-color-hill-night);
-  --hill-spill: var(--raw-color-hill-spill);
-  --hill-tube: var(--raw-color-hill-tube);
   --hill-void: var(--raw-color-hill-void);
   --hill-veil: var(--raw-opacity-hill-veil);
   --hill-wash: var(--raw-opacity-hill-wash);
@@ -226,7 +227,6 @@
   --hill-legal: var(--raw-space-hill-legal);
   --hill-bar: var(--raw-space-hill-bar);
   --hill-blade: var(--raw-space-hill-blade);
-  --hill-mark: var(--raw-size-hill-mark);
 
   --duration-fast: var(--raw-duration-fast);
   --duration-normal: var(--raw-duration-normal);
@@ -281,6 +281,7 @@
   --hairline: var(--raw-border-hairline);
   --pill: var(--raw-radius-full);
   --portrait-pop: var(--raw-filter-pop);
+  --card-lift: var(--raw-shadow-lift);
 
   /* The grid: 12 / 12 / 8 / 4 columns. */
   --col: calc((var(--vw) - 2 * var(--page-margin) - (var(--cols) - 1) * var(--gutter)) / var(--cols));
@@ -364,6 +365,14 @@ main > div:not([data-bleed]) {
   }
 }
 
+/* A short desktop screen (a small laptop, a window with toolbars): blocks
+   that must fit one screen tighten under it. Desktop only (lg and up). */
+@custom-variant short {
+  @media (width >= 48.0625rem) and (height < 43.75rem) {
+    @slot;
+  }
+}
+
 /* Hovers belong to the device: a mouse has them, touch never does. */
 @custom-variant hover {
   @media (hover: hover) and (pointer: fine) {
@@ -396,6 +405,8 @@ main > div:not([data-bleed]) {
   --color-blue: var(--blue);
   --color-inverse: var(--inverse);
   --color-focus-ring: var(--focus-ring);
+  --color-alert: var(--alert);
+  --color-ok: var(--ok);
   --color-menu-surface: var(--menu-surface);
   --color-header-logo: var(--header-logo-surface);
   --color-hill-ink: var(--hill-ink);
@@ -406,8 +417,6 @@ main > div:not([data-bleed]) {
   --color-hill-earth: var(--hill-earth);
   --color-hill-glow: var(--hill-glow);
   --color-hill-night: var(--hill-night);
-  --color-hill-spill: var(--hill-spill);
-  --color-hill-tube: var(--hill-tube);
   --color-hill-void: var(--hill-void);
   --color-transparent: transparent;
   --color-current: currentColor;
@@ -420,6 +429,7 @@ main > div:not([data-bleed]) {
   --radius-pill: var(--pill);
   --radius-header-logo: var(--header-logo-radius);
   --radius-card: var(--card-radius);
+  --shadow-lift: var(--card-lift);
 
   --font-sans: var(--font-inter);
   --font-mono: var(--font-red-hat-mono);
@@ -479,7 +489,6 @@ main > div:not([data-bleed]) {
   --spacing-hill-legal: var(--hill-legal);
   --spacing-hill-bar: var(--hill-bar);
   --spacing-hill-blade: var(--hill-blade);
-  --spacing-hill-mark: var(--hill-mark);
 
   /* Layout ranges: base = 390 (≤560), md = 768 (561–768),
      lg = 1024 (769–1024), xl = 1440 (1025 up, held past 1920). */

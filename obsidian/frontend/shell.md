@@ -1,6 +1,6 @@
 ---
 tags: [frontend, stable]
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 # Shell — header and menu
@@ -52,6 +52,8 @@ Figma 1440 9327:7726 · 1024 9621:2 · 768 9614:46 · 390 9614:478.
 
 ## Mendify header
 
+On `/therapists/[slug]/book` this bar is not rendered: the booking page uses its own bar (`views/booking/bar.tsx`) with All therapists, the step title, and the step labels — [[booking]].
+
 Paper bar (`bg-background`) with a line under it, once the hill has scrolled away. While `#top` is still on screen the bar is clear and the links are paper, so the sky shows through; opening the menu puts the paper back. The wordmark is `public/logo-wordmark.png` (purple). It sits on its own white panel (`bg-header-logo`, `--header-logo-surface`), from the left edge to `pr-page` past the logo, the full bar height, rounded at the bottom-right corner (`rounded-br-header-logo`, `--header-logo-radius` = 16); at the top-right its edge flares out to the right in a concave curve of the same radius (an `::after` fillet, a radial gradient in `--header-logo-surface`). Over the hill and on the paper bar alike. Desktop links, in order: Find a Therapist, Services, Conditions, Clinics, Blog, Sign in, and a square brand-purple Take Assessment button. They go to the matching pages on mendify.in. Below 1024 the links move into the menu; Take Assessment stays in the bar from 768 up. Scroll-hide is unchanged.
 
 ## Header alignment
@@ -69,3 +71,21 @@ and the mobile menu glide to their section through `scrollToHash()`
 (`src/utils/scroll-to-hash.ts`): 1.2 s, the site's ease-out; going up the target
 lands under the header, not behind it. Instant with motion off. Placeholders
 (`#`, `#about` — the concept has no such page) do nothing.
+
+## Background music
+
+A looping piano track plays across the site: `public/assets/audio/the-mountain-piano.mp3`, path and button labels in `shellData.sound`.
+
+- **Store:** `useSound` (`src/hooks/use-sound.ts`) holds one module-level `Audio` (`loop`), created on the first `start()`, so nothing is downloaded before the music starts. It also keeps `muted` (localStorage `site-sound-muted-v1`) and `playing` (from the element's play/pause events).
+- **Starting it:** browsers only allow audio inside a user gesture. A first-time visitor starts it by answering the consent banner: every banner and modal button calls `start()` in its click handler. A returning visitor sees no banner, so `<SoundToggle>` listens for the first `pointerdown` / `keydown` / `touchend` anywhere (not on the toggle itself) and starts it then. A muted visitor stays silent.
+- **Toggle:** `shell/sound-toggle.tsx`, in the header's right group before Sign in / Menu, at every width. It shows a speaker (with an ✕ when muted) and four `bg-current` bars, so it takes the bar's colour over the hill and on paper. Before the music has started, a press starts it; after that it mutes or unmutes. Its `aria-label` switches between Mute music and Play music, with `aria-pressed`.
+- **Bars:** `useSprings`, one spring per bar with its own range and tension, `loop: { reverse: true }` only while playing, so the laps drift apart. Quiet or muted, they settle at `scaleY(0.2)`. With motion off (reduced motion, robot form) there is no loop, just fixed heights. Checked with `check-motion` (no freeze).
+- **Background tab:** pauses, and resumes on return if it was playing.
+- **Robot form:** no toggle and no audio.
+
+## Account chip — `account-chip.tsx`
+
+Signed out: the Sign in link (now `/login`). Signed in (the demo session,
+[[booking]]): the visitor's initial on a purple disc, "Hello," and the first
+name; a native `<details>` opens a small paper menu with the contact and Sign
+out. Desktop only (from `lg`), like the Sign in link. Copy: `shellData.account`.

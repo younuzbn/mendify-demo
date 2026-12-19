@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { animated, useSpring, useTransition } from "@react-spring/web";
 
 import { useScroll } from "@/hooks/smooth-scroll/use-scroll";
+import { useSound } from "@/hooks/use-sound";
 
 import { CookieButton } from "./CookieButton";
 import { useCookieStore } from "./cookieStore";
@@ -89,7 +90,20 @@ export const CookiePreferencesModal = () => {
     };
   }, [open, closeModal, stopScroll, startScroll]);
 
-  const handleSave = () => savePreferences({ analytics, marketing });
+  // Any decision is a click — the gesture the background music needs to start.
+  const startSound = useSound((s) => s.start);
+  const handleSave = () => {
+    savePreferences({ analytics, marketing });
+    startSound();
+  };
+  const handleAccept = () => {
+    acceptAll();
+    startSound();
+  };
+  const handleReject = () => {
+    rejectAll();
+    startSound();
+  };
 
   // Spring-driven mount/unmount for backdrop + panel.
   const transitions = useTransition(open, {
@@ -191,14 +205,14 @@ export const CookiePreferencesModal = () => {
           </div>
 
           <footer className="mt-1 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <CookieButton variant="secondary" onClick={rejectAll}>
+            <CookieButton variant="secondary" onClick={handleReject}>
               Reject all
             </CookieButton>
             <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
               <CookieButton variant="secondary" onClick={handleSave}>
                 Save preferences
               </CookieButton>
-              <CookieButton onClick={acceptAll}>Accept all</CookieButton>
+              <CookieButton onClick={handleAccept}>Accept all</CookieButton>
             </div>
           </footer>
         </animated.div>

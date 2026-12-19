@@ -1,6 +1,6 @@
 ---
 tags: [frontend, design-system, stable]
-updated: 2026-11-17
+updated: 2026-12-19
 ---
 
 # Design System — Tailwind v4
@@ -203,6 +203,7 @@ the second colourway, defined but unused. Roles: `background`, `foreground`,
 Header logo panel: `--header-logo-surface` (paper) and `--header-logo-radius`
 (`--raw-radius-lg`, 16), bound as `bg-header-logo` / `rounded-br-header-logo`.
 Cards and tiles: `--card-radius` (`--raw-radius-lg`, 16), bound as `rounded-card`.
+Floating cards: `--card-lift` (`--raw-shadow-lift`, a soft long shadow), bound as `shadow-lift` — the find-a-therapist hero stack ([[find-therapist]]).
 Tailwind's default palette is switched off (`--color-*: initial`). No dark
 theme — the brand is dark navy at every OS setting.
 
@@ -225,11 +226,15 @@ each frame and the page scales as a whole between them. Prefixes: base = 390,
 the active range); in JS `fl(xl, lg, md, base)` from `src/lib/breakpoints.ts`.
 Spacing roles: `page`, `gutter`, `header`, `section`, `label`, `text`,
 `stack`, `row`, `open`, `footer-*`, `frame` (100svh), `frame-design`.
-Past 1920 `main > section` is capped at 1920 and centred (`data-bleed` opts
-out). Hovers follow the device: `hover:` / `group-hover:` fire only on
+Past 1920 `main > section` and `main > div` are capped at 1920 and centred
+(`data-bleed` opts out). A direct `div` child of `main` also needs `w-full`:
+the auto side margins otherwise stop a flex column from stretching it, and
+the block shrinks to its content. Hovers follow the device: `hover:` / `group-hover:` fire only on
 `(hover: hover) and (pointer: fine)`. One-screen blocks arrange with
 `split:` (≥1025, or ≥769 and landscape), not `lg:` — a portrait 1024 takes the
-768 arrangement at the 1024 sizes (ADR-0038). Block tokens: `src/style/sections/`
+768 arrangement at the 1024 sizes (ADR-0038). `short:` is a desktop screen
+under 700 px tall (≥769 wide and height < 43.75 rem): blocks that must fit one
+screen tighten under it — the booking page uses it ([[booking]]). Block tokens: `src/style/sections/`
 (ADR-0033). The ground: [[ground]].
 
 ## Styling rules
@@ -237,7 +242,7 @@ out). Hovers follow the device: `hover:` / `group-hover:` fire only on
 - Use utilities in JSX `className`; keep class strings short and readable.
 - Extract a repeated pattern to a **React component** — not a `@layer
   components` class. See *Where a style goes* above (ADR-0012).
-- Mobile-first responsive: `sm:` / `md:` / `lg:` / `xl:` prefixes.
+- Mobile-first responsive: `md:` (561 px) / `lg:` (769) / `xl:` (1025). `sm` and `2xl` are switched off (`--breakpoint-sm: initial`), so an `sm:` class does nothing.
 - Dark mode: `dark:` prefix or token overrides in a `prefers-color-scheme` block.
 - No inline `style` except for dynamic values (e.g. spring-animated values).
 - Motion is spring-based; CSS `transition-*` only for the narrow hover/focus case
@@ -246,3 +251,10 @@ out). Hovers follow the device: `hover:` / `group-hover:` fire only on
 ## Related
 
 [[component-conventions]] · [[animation-system]] · [[new-page]]
+
+## Form feedback colours (2026-12-19)
+
+`--raw-color-alert` (#b42318) → `--alert` → `text-alert` / `border-alert`:
+field errors, a wrong code. `--raw-color-ok` (#1f7a4d) → `--ok` → `bg-ok` /
+`text-ok`: the booked check and badge, "a new code is on its way". Used by
+[[booking]].

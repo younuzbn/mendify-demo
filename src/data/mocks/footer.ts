@@ -14,7 +14,7 @@ export const footerData = {
   cta: {
     title: ["Ready for support", "that fits?"] as const,
     lead: "Licensed therapists, online or in our Pattoor clinic. Book a time when you feel ready.",
-    primary: { label: "Find a therapist", href: `${SITE}/find-a-therapist` },
+    primary: { label: "Find a therapist", href: "/find-a-therapist" },
     secondary: { label: "Contact us", href: "https://wa.me/918129282604" },
   },
   brand: { name: "Mendify", logo: "/logo-wordmark.png", href: "#top" },
@@ -47,7 +47,7 @@ export const footerData = {
     {
       title: "Clinic",
       links: [
-        { label: "Find a therapist", href: `${SITE}/find-a-therapist` },
+        { label: "Find a therapist", href: "/find-a-therapist" },
         { label: "Pattoor", href: `${SITE}/locations` },
         { label: "Take assessment", href: `${SITE}/find-a-counsellor` },
       ],

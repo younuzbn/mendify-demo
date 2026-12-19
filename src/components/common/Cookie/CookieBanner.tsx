@@ -4,6 +4,8 @@
 import Link from "next/link";
 import { animated, useTransition } from "@react-spring/web";
 
+import { useSound } from "@/hooks/use-sound";
+
 import { CookieButton } from "./CookieButton";
 import { useCookieStore } from "./cookieStore";
 
@@ -14,6 +16,18 @@ export const CookieBanner = () => {
   const acceptAll = useCookieStore((s) => s.acceptAll);
   const rejectAll = useCookieStore((s) => s.rejectAll);
   const openModal = useCookieStore((s) => s.openModal);
+  const startSound = useSound((s) => s.start);
+
+  // Either answer is the visitor's first click on the page — the gesture the
+  // browser needs before the background music may start (`use-sound.ts`).
+  const accept = () => {
+    acceptAll();
+    startSound();
+  };
+  const reject = () => {
+    rejectAll();
+    startSound();
+  };
 
   // Server-rendered and shown until hydration reads a prior choice, so it paints
   // with the page (it is the phone's LCP element) — a returning visitor's copy
@@ -62,8 +76,8 @@ export const CookieBanner = () => {
           .
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-2">
-          <CookieButton onClick={acceptAll}>Accept all</CookieButton>
-          <CookieButton variant="secondary" onClick={rejectAll}>
+          <CookieButton onClick={accept}>Accept all</CookieButton>
+          <CookieButton variant="secondary" onClick={reject}>
             Reject all
           </CookieButton>
           <button

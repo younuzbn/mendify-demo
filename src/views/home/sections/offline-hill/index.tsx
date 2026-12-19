@@ -18,7 +18,7 @@ export const OfflineHill = ({ data }: { data: OfflineHillData }) => {
       data-first-screen
       className="group/hill relative flex min-h-[max(100svh,var(--spacing-hill-photo),var(--spacing-hill-min))] flex-col overflow-clip bg-hill-field text-hill-ink touch-pan-y"
     >
-      <HillPlate media={data.media} mark={data.mark} />
+      <HillPlate media={data.media} />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-y-0 left-0 z-10 w-full bg-[linear-gradient(to_right,color-mix(in_srgb,var(--hill-shade)_62%,transparent),transparent_78%)] lg:w-[46%]"

@@ -14,21 +14,26 @@ import { isBotUserAgent } from "@/utils/bot-ua";
  * is read here, not with `headers()` in the page, so the human `/` stays
  * prerendered and CDN-cached. A person who types `/robot-view` is sent to `/`.
  *
- * Add other animated routes the same way (`/about` → `/robot-view/about`) if
- * the project grows them.
+ * Other animated routes go the same way: `/find-a-therapist` →
+ * `/robot-view/find-a-therapist` (ANIMATED below).
  */
+const ANIMATED = ["/find-a-therapist"];
+
 export function proxy(request: NextRequest) {
   const bot = isBotUserAgent(request.headers.get("user-agent"));
   const { pathname } = request.nextUrl;
   if (pathname === "/" && bot) {
     return NextResponse.rewrite(new URL("/robot-view", request.url));
   }
-  if (pathname === "/robot-view" && !bot) {
-    return NextResponse.redirect(new URL("/", request.url));
+  if (ANIMATED.includes(pathname) && bot) {
+    return NextResponse.rewrite(new URL(`/robot-view${pathname}`, request.url));
+  }
+  if (pathname.startsWith("/robot-view") && !bot) {
+    return NextResponse.redirect(new URL(pathname.slice("/robot-view".length) || "/", request.url));
   }
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/", "/robot-view"],
+  matcher: ["/", "/robot-view", "/find-a-therapist", "/robot-view/find-a-therapist"],
 };

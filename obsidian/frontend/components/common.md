@@ -25,6 +25,10 @@ category **preferences modal**. No third-party library (the old
 | `cookieStore.ts` | Zustand store + `localStorage` persistence |
 | `index.ts` | Barrel exports — `Cookie`, `LazyCookie`, `useCookieStore`, `CookieConsent` |
 
+**Starts the music** — Accept all / Reject all (banner) and Save / Accept / Reject
+(modal) also call `useSound.getState().start()`: the click is the gesture the
+browser needs before audio may play. See [[shell]] → Background music.
+
 **Mounting** — the root layout renders `<LazyCookie />` inside `ScrollLayout`:
 ```tsx
 import { LazyCookie } from "@/components/common/Cookie";
@@ -152,6 +156,10 @@ See [[animation-system]] and [[seo-metadata]].
 resting twins of the engine's primitives (`robot-spring`, `robot-inview`,
 `robot-hover`, `robot-text`). Full note: [[robot-form]].
 
+## IntroDone — `intro-done.tsx`
+
+For a page without the home preloader: sets `useIntro` to `done` on mount, so the header (which waits for the intro) appears at once. Renders nothing. Used by `/find-a-therapist`.
+
 ## JSON-LD — `json-ld.tsx`
 
 `<JsonLd data={…} />` — a Server Component that renders one
@@ -186,6 +194,25 @@ async component must mirror its final layout with one of these
 > [!note]
 > `components/ui/` (design-system primitives) does not exist yet — create it when
 > the first primitive is added. See [[folder-structure]].
+
+## Form fields — `src/components/ui/form.tsx`
+
+Shared by sign-in and booking ([[booking]]). `Field` (label, hint, error;
+passes the id and `aria-describedby` to its child), `inputClass` /
+`selectClass` + `SelectChevron`, `Check` (checkbox row), `Choice` (a radio as
+a card: purple border and dot when chosen), `FormError` (`role="alert"`, the
+`alert` colour; `small` for label size). Hover and focus are token-timed
+colour changes. `Check` turns its text `alert` when `invalid`.
+
+**Label inside** (`<Field inside>` with `insideInputClass` /
+`insideSelectClass`, 2026-12-19): an underlined field (no box, no side
+padding) with its name small on the top line instead of above it, so each
+field is one line shorter. Focus turns the underline tomato; these fields
+do not use the blue `focus-ring` box (a click on a text field counts as
+`:focus-visible`, so the ring drew a box around the underline). Pair a select with `<SelectChevron edge />`. An error
+takes the label's place in the box (red, `role="alert"`, the id the input's
+`aria-describedby` points to) and the label goes `sr-only` — an error adds no
+height. Used by the booking page so it fits a short screen.
 
 ## Cta and section styles — `src/components/ui/cta.tsx`, `section-header.tsx`
 
