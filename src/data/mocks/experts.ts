@@ -72,7 +72,7 @@ export const expertsData = {
     more: "more",
     practice: "years of practice",
     /** Phones: the years tag in the two-up card. */
-    practiceShort: "yrs",
+    practiceShort: "years",
     worksWith: "Works with",
     voice: "Voice intro",
     play: "Play voice intro from",

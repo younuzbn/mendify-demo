@@ -33,7 +33,7 @@ const Arrow = ({ className = "" }: { className?: string }) => (
 
 /**
  * One therapist (the chosen "Stat" design). A hairline box on surface, led by
- * a round portrait and, at the right, the years in a small paper tag; the name,
+ * a round portrait and the years, joined in one white capsule (photo left, years right); the name,
  * role and fee; the next open slot; six focuses in two columns; the voice intro (play + wave);
  * then Book a session and Profile. Cards in a row share a height; the footer
  * sits at the bottom.
@@ -43,7 +43,8 @@ export const ExpertCard = ({ expert }: { expert: Expert }) => {
   const number = years.match(/\d+/)?.[0];
   return (
     <article className="group flex h-full min-w-0 flex-col rounded-card border border-foreground bg-surface p-3 md:p-5">
-      <div className="flex items-start justify-between gap-2 md:items-center md:gap-4">
+      {/* One white capsule: the photo (white background) at the left, the years at the right. */}
+      <div className="flex items-center justify-between gap-2 rounded-full border border-line bg-background p-1 pr-3 md:gap-4 md:p-1.5 md:pr-5">
         <a
           href={expert.profileHref}
           aria-label={expert.name}
@@ -58,14 +59,14 @@ export const ExpertCard = ({ expert }: { expert: Expert }) => {
           />
         </a>
         {number && (
-          <p className="m-0 flex flex-col items-end rounded-card bg-background px-2 py-1 text-right md:px-3 md:py-2">
-            <span className="font-sans text-body-m font-medium text-tomato md:text-title-m">
+          <p className="m-0 flex min-w-0 flex-col items-end text-right">
+            <span className="font-sans text-body-m leading-none font-medium text-tomato md:text-title-m">
               {number}
             </span>
-            <span className="font-sans text-tab text-muted md:hidden">
+            <span className="mt-0.5 font-sans text-tab text-muted md:hidden">
               {L.practiceShort}
             </span>
-            <span className="hidden font-sans text-body-s text-muted md:inline">
+            <span className="mt-1 hidden font-sans text-body-s leading-tight text-muted md:inline">
               {L.practice}
             </span>
           </p>

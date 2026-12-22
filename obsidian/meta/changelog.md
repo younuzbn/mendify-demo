@@ -17,6 +17,10 @@ For *why* the conventions are what they are, see [[decisions-log]].
 ---
 
 ## 2026-12-22
+**Home experts on phones:** the years label reads “years” in full, not “yrs”. [[home-blocks]]
+
+**Home experts: photo and years in one capsule.** Each card's photo (left) and years of practice (right) now sit together in one white pill. [[home-blocks]]
+
 **Home experts: real photos on white.** The eight home cards are now mendify.in's home-page therapists (Aleeda, Amala Mary, Anu Alex, Dr. Anjana Santhosh, George Edwin, Krishnapriya, Nivedita, Suneera) with their own photos, background removed and set on white. [[home-blocks]]
 
 **Home experts on phones.** The “Real people, genuine care” cards are two-up and compact on phones, so four fit on one screen; tablet and desktop unchanged. [[home-blocks]]
