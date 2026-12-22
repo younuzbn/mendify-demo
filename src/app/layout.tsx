@@ -13,7 +13,7 @@ import { CursorPill } from "@/components/common/cursor-pill";
 import { JsonLd } from "@/components/common/json-ld";
 import { originSyncScript } from "@/components/common/origin-sync";
 import { ReducedMotion } from "@/components/common/reduced-motion";
-import { Header, Menu } from "@/components/shell";
+import { Header, Menu, TabBar } from "@/components/shell";
 import { shellData } from "@/data/mocks/shell";
 import { ScrollLayout } from "@/layouts/scroll-layout";
 import { SCROLL_TOP_SCRIPT, VIEWPORT_WIDTH_SCRIPT } from "@/lib/breakpoints";
@@ -60,7 +60,9 @@ export default function RootLayout({
   return (
     // `data-consent` is set on <html> by CONSENT_FLAG_SCRIPT before hydration.
     <html lang={siteConfig.locale.split("_")[0]} suppressHydrationWarning>
-      <body className={`${fonts} font-sans antialiased`}>
+      <body
+        className={`${fonts} font-sans antialiased pb-[calc(var(--spacing-tab-bar-space)+env(safe-area-inset-bottom))] lg:pb-0`}
+      >
         {/* Before anything is parsed: marks a returning visitor's choice so the
             server-rendered consent banner is hidden before its first paint. */}
         <script dangerouslySetInnerHTML={{ __html: CONSENT_FLAG_SCRIPT }} />
@@ -73,12 +75,18 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: VIEWPORT_WIDTH_SCRIPT }} />
         {/* Reloads start at the first screen, not a remembered position. */}
         <script dangerouslySetInnerHTML={{ __html: SCROLL_TOP_SCRIPT }} />
-        <JsonLd data={getSiteStructuredData({ type: "MedicalClinic", logo: "/icon-512.png" })} />
+        <JsonLd
+          data={getSiteStructuredData({
+            type: "MedicalClinic",
+            logo: "/icon-512.png",
+          })}
+        />
         <ScrollLayout>
           <ReducedMotion />
           <LazyCookie />
           <Header shell={shellData} />
           <Menu shell={shellData} />
+          <TabBar shell={shellData} />
           <CursorPill />
           {children}
         </ScrollLayout>

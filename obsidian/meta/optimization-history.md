@@ -5,6 +5,37 @@ What the optimization pipeline (`getlayers-pipeline/optimization-pipeline`, sour
 measured, and what must not be undone. Kept current in the same commit as any
 performance-, SEO-, motion- or loading-related change (AGENTS.md). Last updated 2026-12-14.
 
+## 2026-12-22 — Home experts: own photos
+
+The placeholder `experts/portrait.png` is replaced by each therapist's cutout,
+320 × 320 WebP (q82), 19 files, 152 KB in all (~8 KB each); the home loads
+eight. Displayed at 48 / 80 px, so 320 covers 4× density. Not re-measured with
+Lighthouse. **Invariant:** keep the full-size originals (`therapist-in-home/`,
+6.6 MB) out of `public/`.
+
+## 2026-12-22 — Home experts: compact phone cards
+
+Below 561 the expert portrait drops to 48 px, so its `sizes` is now
+`(min-width: 561px) 5rem, 3rem` (was `5rem`). Layout only otherwise; the voice
+wave's looping spring is unchanged. Not re-measured with Lighthouse.
+
+## 2026-12-22 — Phone tab bar: liquid glass
+
+`src/components/shell/tab-bar.tsx`, below `lg`. Motion: springs only — the
+lens's two edges (lead 560/38, trail 200/24), icon scale/lift (520/20), the bar
+sinking while the menu is open (300/30); no loops, all `immediate` under
+`useStill()`. Colour changes keep the ADR-0014 transition exception. Cost: one
+fixed `backdrop-filter` (blur 20, saturate, brightness) over a 352 × 63 px
+capsule; the springs write `left` / `width` / `transform` on one element while
+the lens moves (≈450 ms per tap), nothing per frame at rest. Measured: axe and
+`check-motion` PASS on `/`, `/find-a-therapist`, `/login` (production build,
+375 × 812). Not measured: scroll FPS over the WebGL hill with the blur on top,
+and Safari on a real iPhone — do both before launch.
+
+**Invariants — do not undo.** The lens moves on tap (`tapped`), not on the
+route change. Body bottom padding and the consent banner use
+`--spacing-tab-bar-space`, never the bar height alone.
+
 ## 2026-12-19 — Sign-in and booking pages
 
 New pages only, no change to existing loading. `/login` preloads the hill
@@ -239,3 +270,10 @@ Earlier the same day: mimosa flowers painted into the still (`hill.webp` 131 →
 **What changed:** the phone deck renders its three cards three times (9 cards, 6 of them `aria-hidden` copies out of the tab order) and re-centres on the middle set 140 ms after the scroll settles. The avatar images of the copies are the same URLs, so no extra downloads. Bottom room under the row raised to `pb-16` so the shadows aren't clipped.
 **Measured:** axe sweep 0 failing at rest; `check-motion` PASS. Scroll not profiled.
 **Invariant:** the jump happens only at rest (never mid-fling: setting `scrollLeft` during momentum cuts the fling on iOS). Row clipping: keep the bottom padding ≥ the card shadow's reach plus the side drop.
+
+
+## 2026-12-22 — Home hero: copy placed against the crest
+
+**What changed:** `offline-hill/stage.tsx` measures the photo's cover fit and the crest under the copy on resize / fonts ready (ResizeObserver on the section and the column, one rAF), and writes the stage's `padding-bottom`. SSR fallback `pb-[39svh] md:pb-[37svh]` (was `pb-page`, `justify-start` on phones).
+**Measured:** production build, buffered `layout-shift` observer: CLS 0.0000 at 375 × 812 and 1440 × 900 (the copy is hidden under the preloader while it settles). axe 0 at rest; `check-motion` PASS.
+**Invariant:** the measure runs on resize only, never per frame; keep the fallback within a few px of the measured padding so a slow hydration doesn't shift the copy.

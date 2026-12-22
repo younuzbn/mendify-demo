@@ -33,7 +33,7 @@ edge, so every face sits on the centre line. Sharp's attention crop was
 replaced because it often favoured the background (plants, lamps).
 48 files, 1.1 MB in all, from 35 MB of originals. The card shows it as a full
 photo panel (`object-[50%_22%]`, a 3% zoom on hover); the hero stack shows it
-as a round avatar. The home Experts cards still use the shared `portrait.png`.
+as a round avatar. The home Experts cards (2026-12-22) take their facts from this directory (`findTherapist`) but use their own white-background cutouts from `public/assets/therapist-in-home/` (see [[home-blocks]]).
 A new or changed photo on mendify.in needs downloading again.
 
 **Data:** `src/data/mocks/therapists.ts` has all 48 therapists from the reference

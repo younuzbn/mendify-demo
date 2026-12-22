@@ -95,7 +95,8 @@ design), and re-check it whenever the palette changes.
    (primary + secondary/outline). If the project has a `components/ui` button,
    match its classes — or render it — rather than inventing a third style.
 4. **Keep the shape**, not the look: the banner stays bottom-right (full-width
-   with a 1rem gutter on phones), server-rendered, `data-cookie-banner`, motion
+   with a 1rem gutter on phones, raised above the phone tab bar:
+   `bottom-[calc(var(--spacing-tab-bar-space)+env(safe-area-inset-bottom)+0.75rem)] lg:bottom-4`, ADR-0046), server-rendered, `data-cookie-banner`, motion
    on springs. Branding is colour, type, radius, border and shadow only — never a
    loader-gated entrance (it is the phone's LCP).
 5. **Check it** — contrast AA for body copy at `/70` and the primary button label

@@ -83,6 +83,40 @@ A looping piano track plays across the site: `public/assets/audio/the-mountain-p
 - **Background tab:** pauses, and resumes on return if it was playing.
 - **Robot form:** no toggle and no audio.
 
+## Tab bar — `tab-bar.tsx`
+
+Phones and tablets (below `lg`): the main tab bar, a floating **liquid-glass
+capsule** over every page (ADR-0046). Five tabs from `shellData.tabs`: Home
+`/`, Therapists `/find-a-therapist` (also `/therapists/*`), Assessment and Blog
+(mendify.in), Sign in `/login` — **Account** with a person icon once signed in.
+
+- **Glass.** `bg-tab-bar-glass` (white 52%), `backdrop-filter:
+  var(--tab-bar-filter)` (blur 20 + saturate 1.9 + brightness 1.04, with the
+  `-webkit-` twin for Safari), a sheen gradient across the top half
+  (`--tab-bar-sheen`), and `shadow-tab-bar`: soft float shadow + bright top rim
+  + faint bottom rim + hairline ring. Floats `--spacing-tab-bar-gap` (10 × the
+  390 unit) above the safe area, `px-3` from the sides, max 26rem wide.
+- **Lens.** The active tab sits under a glass lens (`bg-tomato/12`, white rim,
+  `shadow-tab-lens`). Its two edges are separate springs: the edge moving toward
+  the new tab leads (560/38), the other trails (200/24), so it stretches like a
+  drop and settles; while stretched it flattens up to 14% (`scaleY`). Fades out
+  on pages no tab owns. It moves on **tap** (`tapped` state), not when the next
+  page arrives — on dev the route took ~300 ms, which read as lag.
+- **Icons.** Per-tab springs (520/20): the active icon lifts 1.5 px and grows
+  8%; a pressed icon squeezes to 84%.
+- **Menu open:** the bar springs down out of view and is `invisible` +
+  `aria-hidden`.
+- **Motion off:** every spring `immediate`, same look.
+- Inactive captions `text-foreground/70`, active `text-tomato` semibold with
+  `aria-current="page"`; captions `text-tab`. The body pads by
+  `--spacing-tab-bar-space` (bar + gap) + the safe area; the consent banner
+  sits above that.
+
+Checked at 375 × 812 (production build): captions fit (Assessment 68 px), lens
+stretches to 84 px mid-move and settles at 68 within ~450 ms of the tap,
+axe and `check-motion` PASS on `/`, `/find-a-therapist`, `/login`. Not yet on a
+real iPhone (Safari's backdrop-filter and the home-indicator gap).
+
 ## Account chip — `account-chip.tsx`
 
 Signed out: the Sign in link (now `/login`). Signed in (the demo session,

@@ -17,6 +17,18 @@ For *why* the conventions are what they are, see [[decisions-log]].
 ---
 
 ## 2026-12-22
+**Home experts: real photos on white.** The eight home cards are now mendify.in's home-page therapists (Aleeda, Amala Mary, Anu Alex, Dr. Anjana Santhosh, George Edwin, Krishnapriya, Nivedita, Suneera) with their own photos, background removed and set on white. [[home-blocks]]
+
+**Home experts on phones.** The “Real people, genuine care” cards are two-up and compact on phones, so four fit on one screen; tablet and desktop unchanged. [[home-blocks]]
+
+**Therapist photos for the home.** The 19 therapist photos on mendify.in's home page were downloaded as-is into `therapist-in-home/` (project root, not served; 6.6 MB; Sunitha has no photo there). Not yet wired into the cards.
+
+**Phones: liquid-glass tab bar.** The bottom bar is now a floating glass capsule (blurred, saturated, with a bright rim and sheen); the highlight stretches like a drop between tabs and moves on tap; icons lift and squeeze. [[shell]] · ADR-0046
+
+**Phones: bottom tab bar.** Phones and tablets now have an app-style tab bar at the bottom of every page: Home, Therapists, Assessment, Blog and Sign in (Account once signed in), with a sliding highlight on the current tab. Page content and the cookie banner stay clear of it; it hides while the menu is open. [[shell]] · ADR-0046
+
+**Home hero: copy centred in the sky.** The kicker, headline, lead and buttons now sit centred between the header and the top of the hill on every screen. On desktop the buttons no longer sit on the grass; on phones the copy no longer hugs the header with an empty band of sky under it. [[home-blocks]]
+
 **Find a therapist: phone cards loop.** The swipe row now always has a card on both sides (it wraps round from the last therapist to the first and back), and the card shadows are no longer cut off above the dots. [[find-therapist]]
 
 **Find a therapist: phone cards like desktop.** Below desktop the hero cards are now the desktop card, smaller, in a centre-snapped swipe row: the middle card is biggest and in front, the neighbours shrink, drop and tilt behind it, following the finger on a spring. Opens on the middle card; dots track it. [[find-therapist]]

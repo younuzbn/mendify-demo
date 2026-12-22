@@ -17,6 +17,18 @@ Template: [[templates/adr-note]].
 
 ---
 
+## ADR-0046 — Phones and tablets get a fixed bottom tab bar
+
+**Date.** 2026-12-22. **Status.** Accepted.
+
+**Context.** The owner asked for an app-style main tab bar on phones and tablets (Home, Therapists, Assessment, Blog, Sign in), from a reference screenshot. The header menu stays for the full link list.
+
+**Decision.** `TabBar` (`src/components/shell/tab-bar.tsx`) is mounted once in the root layout beside `Header` and `Menu`, below `lg` only, fixed to the bottom with the safe area. Pages keep their content above it through the body's `pb-[calc(var(--spacing-tab-bar-space)+env(safe-area-inset-bottom))] lg:pb-0`, so no view needs to know about it. Fixed bottom things on phones sit above it (the consent banner: `bottom-[calc(var(--spacing-tab-bar-space)+…+0.75rem)]`). It steps aside (`invisible`) while the menu is open. Active tab by path (`shellData.tabs.items[].match`); a springing pill marks it. Sizes are tokens: `--raw-space-tab-bar` (66, 390-frame px) → `--tab-bar-height` → `h-tab-bar` / `--spacing-tab-bar`; `--tab-bar-surface`; captions `text-tab` (`--raw-font-size-tab`, 0.75rem, no tracking) so five fit across 375 px.
+
+**Amended 2026-12-22.** Restyled as a floating liquid-glass capsule (`--raw-glass-*` → `--tab-bar-*`), with a stretching two-spring lens and icon springs; it floats `--spacing-tab-bar-gap` above the edge, so the cleared height is now `--spacing-tab-bar-space`.
+
+**Constrains.** Any new fixed-bottom element on phones must clear `--spacing-tab-bar-space` + the safe area. Don't add page-level bottom padding for it; the body already has it. Tab captions stay ≤ ~10 characters.
+
 ## ADR-0045 — Sign-in and booking are a client-side demo, not indexed
 
 - **Date:** 2026-12-19 · **Status:** accepted (owner asked for it)

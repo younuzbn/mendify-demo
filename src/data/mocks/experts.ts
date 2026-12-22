@@ -1,12 +1,25 @@
 /**
- * Featured therapists. The eight cards are the first row on mendify.in
- * (the phone grid stops at eight). Facts are that page's own lines.
+ * Featured therapists: the first eight on mendify.in's home page, with each
+ * one's facts from the directory (`therapists.ts`) and their own photo.
  * "Next:" is each card's next open slot. It is a fixed demo value for now:
  * swap `next` for the live booking slot when the booking API is wired in.
  */
+import { findTherapist } from "./therapists";
+
 const SITE = "https://www.mendify.in";
-/** One cutout for every card until each clinician has their own. */
-const PORTRAIT = "/assets/experts/portrait.png";
+/** Each therapist's photo from mendify.in's home page, cut out onto white (320 × 320 WebP). */
+const portrait = (slug: string) => `/assets/therapist-in-home/${slug}.webp`;
+/** The first eight therapists on mendify.in's home page, in its order. */
+const HOME_ROW = [
+  "aleeda",
+  "amala-mary",
+  "tintu",
+  "anjanasanthosh",
+  "george",
+  "krishna",
+  "niveditha",
+  "suneera-p-sulaiman",
+];
 /** Demo slot shown on every card until live availability is wired in. */
 const NEXT_SLOT = "today 8:00 am";
 
@@ -23,25 +36,25 @@ export interface Expert {
   bookHref: string;
 }
 
-const person = (
-  slug: string,
-  name: string,
-  role: string,
-  fact: string,
-  fee: string,
-  focuses: string[],
-): Expert => ({
-  name,
-  role,
-  fact,
-  fee,
-  next: NEXT_SLOT,
-  src: PORTRAIT,
-  focuses,
-  profileHref: `${SITE}/therapists/${slug}`,
-  /* The local booking flow (every home expert is in the directory too). */
-  bookHref: `/therapists/${slug}/book`,
-});
+/** A home card from the directory's entry: same facts, the white cutout, the demo slot. */
+const homeCard = (slug: string): Expert => {
+  const t = findTherapist(slug);
+  if (!t)
+    throw new Error(
+      `Home expert "${slug}" is not in the directory (therapists.ts).`,
+    );
+  return {
+    name: t.name,
+    role: t.role,
+    fact: t.fact,
+    fee: t.fee,
+    next: NEXT_SLOT,
+    src: portrait(slug),
+    focuses: t.focuses,
+    profileHref: `${SITE}/therapists/${slug}`,
+    bookHref: t.bookHref,
+  };
+};
 
 export const expertsData = {
   title: "Real people, genuine care",
@@ -49,6 +62,8 @@ export const expertsData = {
   /** Labels on the expert card (`experts/expert-card.tsx`, `experts/voice-line.tsx`). */
   card: {
     book: "Book a session",
+    /** Phones: the two-up card's shorter booking link. */
+    bookShort: "Book",
     profile: "Profile",
     experience: "Experience",
     session: "Session",
@@ -56,19 +71,13 @@ export const expertsData = {
     noSlot: "No open times yet",
     more: "more",
     practice: "years of practice",
+    /** Phones: the years tag in the two-up card. */
+    practiceShort: "yrs",
     worksWith: "Works with",
     voice: "Voice intro",
     play: "Play voice intro from",
     pause: "Pause voice intro from",
   },
-  cards: [
-    person("rakhi", "Rakhi R", "Psychologist · 14 yrs exp.", "MA Applied Psychology · Malayalam, English", "₹1,800 · 60 min", ["Anxiety", "Depression", "Relationships", "Stress & Burnout", "Grief & Loss", "Family issues", "Work stress", "Sleep concerns", "CBT", "Mindfulness"]),
-    person("selvaraj", "Dr. Selvaraj S", "Counselling Psychologist · 13 yrs exp.", "Post doctoral fellowship in Psychology (PDF), Ph.D in Psychology · English, Malayalam", "₹2,000 · 60 min", ["Anxiety", "Depression", "Relationships", "Stress & Burnout", "Trauma", "Grief & Loss", "Self-esteem", "Family issues", "Work stress", "Life transitions", "Sleep concerns", "CBT"]),
-    person("fathimasahla", "Fathima Sahla", "Psychologist · 3 yrs exp.", "Msc. Applied Psychology · Malayalam, English", "₹999 · 60 min", ["Anxiety", "Depression", "Stress & Burnout", "Trauma", "Self-esteem", "Family issues", "Mindfulness"]),
-    person("george", "George Edwin", "Psychologist · 5 yrs exp.", "MSC Applied Psychology", "₹1,200 · 60 min", ["Anxiety", "Depression", "Stress & Burnout", "Grief & Loss", "Self-esteem", "Work stress", "Sleep concerns", "Mindfulness", "Young adults"]),
-    person("hamna", "Hamna", "Psychologist · 2 yrs exp.", "MPhil in Clinical Psychology · Malayalam, English", "₹999 · 60 min", ["Anxiety", "Stress & Burnout", "Self-esteem", "CBT", "Mindfulness"]),
-    person("haritha", "Haritha Vinay", "Counsellor · 5 yrs exp.", "MSC Clinical Psychology", "₹1,800 · 60 min", ["Anxiety", "Depression", "Relationships", "Stress & Burnout", "Trauma", "Grief & Loss", "Self-esteem", "Family issues", "Work stress", "Life transitions", "Sleep concerns", "CBT"]),
-    person("kessiya", "Kessiya Biju", "Counsellor · 3 yrs exp.", "MPhil Psychiatric Social Work", "₹999 · 60 min", ["Anxiety", "Depression", "Relationships", "Stress & Burnout", "Trauma", "Grief & Loss", "Self-esteem", "Family issues", "Work stress", "Life transitions", "Sleep concerns", "CBT"]),
-    person("mufeeda-mp", "Mufeeda", "Psychologist · 3 yrs exp.", "MSC Psychology · Malayalam, English", "₹999 · 60 min", ["Anxiety", "Depression", "Relationships", "Stress & Burnout", "Trauma", "Self-esteem", "Family issues", "Work stress", "Life transitions"]),
-  ],
+  /** mendify.in's home-page row, in its order (fetched 2026-12-22); facts from the directory. */
+  cards: HOME_ROW.map(homeCard),
 };

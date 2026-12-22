@@ -11,8 +11,8 @@ const STAGGER = 70;
 
 /**
  * Experts — the mendify.in therapist block: the heading with “See all
- * therapists” beside it, and eight cards (`expert-card.tsx`). One column on a phone,
- * two from 768, four from 1024.
+ * therapists” beside it, and eight cards (`expert-card.tsx`). Two compact cards
+ * across a phone (four on one screen), two full ones from 561, four from 769.
  */
 export const Experts = () => {
   const { title, browse, cards } = expertsData;
@@ -37,9 +37,17 @@ export const Experts = () => {
         </RevealItem>
       </RevealGroup>
 
-      <RevealGroup as="ul" className="mt-stack grid list-none grid-cols-1 gap-gutter p-0 md:grid-cols-2 lg:grid-cols-4">
+      <RevealGroup
+        as="ul"
+        className="mt-stack grid list-none grid-cols-2 gap-3 p-0 md:gap-gutter lg:grid-cols-4"
+      >
         {cards.map((expert, index) => (
-          <RevealItem key={expert.profileHref} as="li" delay={(index % 4) * STAGGER} className="min-w-0">
+          <RevealItem
+            key={expert.profileHref}
+            as="li"
+            delay={(index % 4) * STAGGER}
+            className="min-w-0"
+          >
             <ExpertCard expert={expert} />
           </RevealItem>
         ))}

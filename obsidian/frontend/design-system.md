@@ -199,7 +199,7 @@ If you are reaching past this list, you want `<Hover>` — see
 folder, graphite text on paper; stamp red only for the court seal; petrol is
 the second colourway, defined but unused. Roles: `background`, `foreground`,
 `surface`, `surface-raised`, `paper*`, `folder*`, `paper-foreground` /
-`-muted` / `-subtle` / `-line`, `seal`, `glow`, `glow-soft`, `menu-surface*`.
+`-muted` / `-subtle` / `-line`, `seal`, `glow`, `glow-soft`, `menu-surface*`, `tab-bar-surface` (paper), `tab-bar-glass` / `tab-bar-rim` (the phone tab bar's liquid glass; its filter, sheen and shadows are `--tab-bar-filter`, `--tab-bar-sheen`, `shadow-tab-bar`, `shadow-tab-lens`, from `--raw-glass-*`).
 Header logo panel: `--header-logo-surface` (paper) and `--header-logo-radius`
 (`--raw-radius-lg`, 16), bound as `bg-header-logo` / `rounded-br-header-logo`.
 Cards and tiles: `--card-radius` (`--raw-radius-lg`, 16), bound as `rounded-card`.
@@ -214,7 +214,7 @@ Red Hat Mono 400/500 → `font-mono` (labels, meta, the footer).
 **Type** («Calder Venn · Responsive»): `text-display` (168/150 · 120/108 ·
 96/86 · 56/50, −1%), `text-h1`, `text-h2`, `text-h3`, `text-title-l`,
 `text-title-m`, `text-body-l`, `text-body-m`, `text-button` (Title M size, −1%),
-`text-body-s`, `text-label` (+8%; `<Label>` adds Medium + caps). Each is the
+`text-body-s`, `text-label` (+8%; `<Label>` adds Medium + caps). `text-tab` (`--raw-font-size-tab`, 0.75rem, line-height 1, no tracking): the phone tab bar's captions only. Each is the
 frame's exact value at 1440 / 1024 / 768 / 390.
 
 **Ranges & scaling** ([[decisions-log]] ADR-0031, skill `kelder-scaling`):
@@ -232,7 +232,7 @@ the auto side margins otherwise stop a flex column from stretching it, and
 the block shrinks to its content. Hovers follow the device: `hover:` / `group-hover:` fire only on
 `(hover: hover) and (pointer: fine)`. One-screen blocks arrange with
 `split:` (≥1025, or ≥769 and landscape), not `lg:` — a portrait 1024 takes the
-768 arrangement at the 1024 sizes (ADR-0038). `short:` is a desktop screen
+768 arrangement at the 1024 sizes (ADR-0038). Spacing `tab-bar` (`--raw-space-tab-bar` 66 × the 390 unit): the phone tab bar's height; `tab-bar-gap` (10) its float above the edge; `tab-bar-space` = both, what the body pads by below `lg`. `short:` is a desktop screen
 under 700 px tall (≥769 wide and height < 43.75 rem): blocks that must fit one
 screen tighten under it — the booking page uses it ([[booking]]). Block tokens: `src/style/sections/`
 (ADR-0033). The ground: [[ground]].
