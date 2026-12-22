@@ -207,3 +207,35 @@ Earlier the same day: mimosa flowers painted into the still (`hill.webp` 131 →
 ## 2026-12-14 — FAQ answers on a spring
 
 **What changed:** the FAQ's native `<details>` became `faq/accordion.tsx` (client): buttons plus regions whose height/opacity are a react-spring value between 0 and the ResizeObserver-measured height. Before the first measure the open answer renders `auto` and the others 0, so there is no layout shift on load. All answers stay in the DOM; the robot form renders them all open; `useMotionOff()` makes the change instant. **Blamed by:** design request. **Measured:** not measured. **Invariant:** answers are never removed from the DOM or `display:none` (crawlers and the FAQPage JSON-LD read them); the height spring only runs on click, never on scroll.
+
+## 2026-12-22 — Hill: mimosa sprite removed
+
+**What changed:** the mimosa sprite (`mimosa.webp`, 142 KB, a first-screen `<img fetchPriority="low">` plus a WebGL texture) is deleted, with its shader branch, the `mimosaCut()` text-rect measure and its ResizeObserver. A design change asked for by the owner, not blamed by a measurement.
+**Measured:** the home now requests only `hill.webp` and `wind-mask.png` from `offline-hill/` (checked in the network list). No load or frame-time win is claimed; none was measured.
+**Invariant:** retires the ADR-0043 notes on the sprite's `fetchPriority="low"` and on `mimosaCut()` reading layout only on resize. The plate's draw gate, in-view loop, context recovery and the LCP still are unchanged.
+
+## 2026-12-22 — Hill: new photo
+
+**What changed:** `hill.webp` replaced by the owner's retouched photo, WebP quality 80 (131 → 155 KB, same 1536 × 1024). It is still the hero's LCP image (`fetchPriority="high"`, `[data-first-screen] img`). `wind-mask.png` unchanged: its sky and grass edges still sit either side of the new crest (checked by overlay).
+**Measured:** file size only; LCP was not re-measured.
+**Invariant:** none added or retired. Keep the photo 1536 × 1024 (`HILL_FRAME` and the shader's `IMG` assume it).
+
+## 2026-12-22 — Find a therapist: hero deck on phones
+
+**What changed:** below lg the hero stack is a scroll-snap row of profile cards with a 5:6 photo, `next/image` `sizes="(min-width: 561px) 17rem, 78vw"` (lazy, not first-screen). The desktop fan keeps `sizes="3.5rem"` avatars and is `display:none` below lg, so its images aren't fetched on phones (and vice versa). Dots are 24 px targets (axe `target-size` failed at 8 px).
+**Measured:** axe sweep on the production build: 0 failing at rest (was 3: the dots). `check-motion`: PASS. Load not re-measured.
+**Invariant:** the deck's column keeps `min-w-0` — without it the snap row widened the hero grid and the page scrolled sideways on phones.
+
+
+## 2026-12-22 — Find a therapist: hero deck as a coverflow
+
+**What changed:** the phone deck now uses the desktop card (avatar `sizes="3.5rem"`; the 5:6 photo and its `78vw` `sizes` are gone). A spring per card follows the row's scroll (`onScroll` → `api.start`, transform only; z-index from the spring). Motion off: the springs are `immediate`.
+**Measured:** axe sweep 0 failing at rest after removing the side-card opacity fade (it failed contrast, 2.4–2.6:1, on three elements). `check-motion`: PASS. Scroll smoothness not profiled.
+**Invariant:** side cards are set apart by scale, drop and tilt, never by opacity (contrast). The `min-w-0` column rule stands.
+
+
+## 2026-12-22 — Find a therapist: looping deck
+
+**What changed:** the phone deck renders its three cards three times (9 cards, 6 of them `aria-hidden` copies out of the tab order) and re-centres on the middle set 140 ms after the scroll settles. The avatar images of the copies are the same URLs, so no extra downloads. Bottom room under the row raised to `pb-16` so the shadows aren't clipped.
+**Measured:** axe sweep 0 failing at rest; `check-motion` PASS. Scroll not profiled.
+**Invariant:** the jump happens only at rest (never mid-fling: setting `scrollLeft` during momentum cuts the fling on iOS). Row clipping: keep the bottom padding ≥ the card shadow's reach plus the side drop.

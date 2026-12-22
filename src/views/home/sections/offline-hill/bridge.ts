@@ -6,8 +6,6 @@ import type { HillHandle } from "./scene";
  */
 export const hillBridge: {
   current: HillHandle | null;
-  /** Photo px left of which the mimosa is hidden, so it never touches the copy (`mimosaCut`). */
-  mimosaCut: number;
   /** The visitor used the pill, so the load must not play the rise over them. */
   taken: boolean;
   /** The rise to day has been asked for. */
@@ -20,7 +18,6 @@ export const hillBridge: {
   bringOnline(): void;
 } = {
   current: null,
-  mimosaCut: 0,
   taken: false,
   played: false,
   pendingOnline: false,

@@ -60,6 +60,8 @@ Template: [[templates/adr-note]].
 
 ## ADR-0043 — Hill flowers are a sprite the plate draws, not pixels in the photo
 
+> **Superseded 2026-12-22.** The owner asked for the mimosa to be removed; the sprite, its shader branch (`uFlo*`), `mimosaCut()` and `hillBridge.mimosaCut` are gone. The rule stands for anything added to the hill later: a separate layer, never painted into the photo.
+
 **Date:** 2026-12-19 · **Status:** accepted
 
 **Context.** The TV was painted out of the hill photo and mimosa pudica (the brand flower) painted in its place. Baked into the 1536 px photo, the flowers were upscaled 2–4× on a retina screen and compressed with the photo: the owner found them "very low quality", and they couldn't move.

@@ -13,8 +13,7 @@ const GY = 28;
 /** Cover scale of this photo on a 1440-wide frame (1440 / 1536). */
 const COVER_AT_1440 = 0.9375;
 
-/** `mimosa`: how far the flower heads sway, in photo px. */
-const WIND = { radius: 240, amp: 11, gain: 1, tension: 120, friction: 5.5, breeze: 0.2, gust: 0.6, clouds: 5, seeds: 5, mimosa: 3.2 };
+const WIND = { radius: 240, amp: 11, gain: 1, tension: 120, friction: 5.5, breeze: 0.2, gust: 0.6, clouds: 5, seeds: 5 };
 const NIGHT = { delayMs: 260, fallS: 2.8, riseS: 2.2, stars: 0.85, seedSpeed: 0.35 };
 
 /** Plate colours live in globals.css. Read at mount so the shader stays on the tokens. */
@@ -36,7 +35,6 @@ let groundHex = "";
 const UNIFORMS = [
   "uImg", "uMask", "uWind", "uArea", "uOff", "uSize", "uDpr", "uT",
   "uAmp", "uBreeze", "uGust", "uCloud", "uMul", "uScr", "uMulA", "uScrA", "uStars",
-  "uFlo", "uFloBox", "uFloRoot", "uFloAmp", "uFloCut",
 ] as const;
 
 type Uniform = (typeof UNIFORMS)[number];
@@ -59,7 +57,6 @@ interface Look {
 export interface HillMedia {
   hill: string;
   mask: string;
-  mimosa: { src: string; x: number; y: number; w: number; h: number; root: number; gaps: readonly number[] };
 }
 
 export interface HillHandle {
@@ -160,10 +157,9 @@ const seedSvg = (): string => {
  * (keepSceneAlive + watchContext).
  */
 export const createHillScene = async (container: HTMLElement, media: HillMedia): Promise<HillHandle> => {
-  const [hillImg, maskImg, mimosaImg] = await Promise.all([
+  const [hillImg, maskImg] = await Promise.all([
     loadImage(media.hill),
     loadImage(media.mask),
-    loadImage(media.mimosa.src).catch(() => null),
   ]);
   golden = { multiply: plateColor("--hill-ember"), multiplyAlpha: 0.55, screen: plateColor("--hill-glow"), screenAlpha: 0.15 };
   nightSky = { multiply: plateColor("--hill-night"), multiplyAlpha: 0.9, screen: plateColor("--hill-void"), screenAlpha: 0 };
@@ -255,25 +251,9 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
-  // The mimosa sprite, premultiplied so its soft edges filter cleanly. A missing
-  // sprite leaves a clear 1 × 1 texture: the hill still draws.
-  gl.activeTexture(gl.TEXTURE3);
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-  if (mimosaImg) makeTex(mimosaImg, false);
-  else {
-    const empty = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, empty);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-  }
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-
   gl.uniform1i(U.uImg, 0);
   gl.uniform1i(U.uMask, 1);
   gl.uniform1i(U.uWind, 2);
-  gl.uniform1i(U.uFlo, 3);
-  gl.uniform4f(U.uFloBox, media.mimosa.x, media.mimosa.y, media.mimosa.w, media.mimosa.h);
-  gl.uniform1f(U.uFloRoot, media.mimosa.root);
-  gl.uniform1f(U.uFloAmp, WIND.mimosa);
 
   const section = container.closest("section");
   const geo = { w: 1, h: 1, ox: 0, oy: 0, sw: 1, sh: 1, s: 1 };
@@ -484,7 +464,6 @@ export const createHillScene = async (container: HTMLElement, media: HillMedia):
     gl.uniform3fv(U.uScr, sky.cur.scr);
     gl.uniform1f(U.uScrA, sky.cur.scrA);
     gl.uniform1f(U.uStars, sky.cur.stars);
-    gl.uniform1f(U.uFloCut, hillBridge.mimosaCut);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     frameCount += 1;
     needDraw = false;

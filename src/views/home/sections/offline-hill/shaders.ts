@@ -16,9 +16,6 @@ uniform float uDpr, uT;
 uniform float uAmp, uBreeze, uGust, uCloud;
 uniform vec3 uMul, uScr;
 uniform float uMulA, uScrA, uStars;
-uniform sampler2D uFlo;
-uniform vec4 uFloBox;
-uniform float uFloRoot, uFloAmp, uFloCut;
 const vec2 IMG = vec2(1536.0, 1024.0);
 const float TAU = 6.2831853;
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -48,18 +45,6 @@ void main(){
   suv.x -= sky * uCloud / k * sin(uT * w0) / IMG.x;
   vec3 col = texture2D(uImg, suv).rgb;
   col *= 1.0 + grass * mix(0.35, 1.0, depth) * (0.075 * gShape * step(0.001, uGust) + 0.045 * min(abs(field), 1.0));
-
-  /* the mimosa clump: a sharper sprite over the crest that bends from its root in a small
-     wind (two slow waves, phase by x so the plants don't move as one, plus the wind field) */
-  vec2 fq = (ip - uFloBox.xy) / uFloBox.zw;
-  if (fq.x > -0.02 && fq.x < 1.02 && fq.y > 0.0 && fq.y < 1.0) {
-    float hgt = clamp((uFloRoot - ip.y) / (uFloRoot - uFloBox.y - 40.0), 0.0, 1.0);
-    float bend = pow(hgt, 1.6);
-    float sway = uFloAmp * (sin(uT * TAU / 4.0 + ip.x * 0.045) + 0.4 * sin(uT * TAU / 2.0 + ip.x * 0.11 + 1.3)) + D * 1.8;
-    vec4 f = texture2D(uFlo, vec2(fq.x - sway * bend / uFloBox.z, fq.y + abs(sway) * bend * 0.06 / uFloBox.w));
-    f *= smoothstep(uFloCut - 6.0, uFloCut, ip.x);                              /* clear of the copy */
-    col = col * (1.0 - f.a) + f.rgb;                                           /* premultiplied */
-  }
 
   /* sky tints (Figma: multiply, then screen) */
   col = mix(col, col * uMul, uMulA);

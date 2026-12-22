@@ -44,7 +44,7 @@ export const FindHero = () => {
   const last = words.pop() ?? "";
 
   return (
-    <section aria-labelledby="find-title" style={WASH} className="relative overflow-hidden px-page pt-[calc(var(--header-height)+3.5rem)] pb-section">
+    <section aria-labelledby="find-title" style={WASH} className="relative overflow-hidden px-page pt-[calc(var(--header-height)+3.5rem)] pb-8 lg:pb-section">
       <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-gutter">
         <div className="lg:col-span-6">
           <p className="m-0 inline-flex items-center gap-2 rounded-full border border-line bg-background px-3.5 py-1.5 font-sans text-body-s font-semibold">
@@ -78,7 +78,7 @@ export const FindHero = () => {
           </aside>
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <HeroStack people={pickStack()} />
         </div>
       </div>

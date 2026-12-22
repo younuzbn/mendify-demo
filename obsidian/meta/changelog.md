@@ -16,6 +16,17 @@ For *why* the conventions are what they are, see [[decisions-log]].
 
 ---
 
+## 2026-12-22
+**Find a therapist: phone cards loop.** The swipe row now always has a card on both sides (it wraps round from the last therapist to the first and back), and the card shadows are no longer cut off above the dots. [[find-therapist]]
+
+**Find a therapist: phone cards like desktop.** Below desktop the hero cards are now the desktop card, smaller, in a centre-snapped swipe row: the middle card is biggest and in front, the neighbours shrink, drop and tilt behind it, following the finger on a spring. Opens on the middle card; dots track it. [[find-therapist]]
+
+**Find a therapist: hero cards.** Desktop: hovering (or tabbing to) a card in the fanned stack brings it to the front and lifts it. Phones and tablets: the three cards are now swipeable profile cards (scroll snap, the next one peeking, dots), and the empty band under them is gone (no fixed-height box; `pb-8` below lg). [[find-therapist]]
+
+**Hero: new hill photo.** `public/assets/offline-hill/hill.webp` is now the owner's retouched "Golden-Hour Grassy Hillscape" (same 1536 × 1024 framing, a smooth clean crest where the TV and the mimosa were). The wind mask still lines up (sky ends just above the crest, grass starts just below), so it is unchanged. The sign-in page's photo panel uses the same file. [[home-blocks]]
+
+**Hero: mimosa pudica removed.** The owner asked to remove the swaying mimosa clump on the crest. Gone: `public/assets/offline-hill/mimosa.webp`, the shader's sprite branch and `uFlo*` uniforms, `mimosaCut()` in `frame.ts`, `hillBridge.mimosaCut`, the still's `<img>` and its clip-path observer, and `media.mimosa` in the mock. The drifting dandelion seeds, grass wind, gusts, stars and sky change are unchanged. (A first pass that removed the seeds by mistake was reverted before this.) [[home-blocks]]
+
 ## 2026-12-19
 **Booking: demo checkout line removed.** The pay footer no longer says “Demo checkout: no money is taken.” Field errors still appear there. [[booking]]
 
