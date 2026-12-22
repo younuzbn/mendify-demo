@@ -24,7 +24,12 @@ export const authData = {
     image: "/assets/offline-hill/hill.webp",
     eyebrow: "Mendify",
     quote: "The first step is the hardest one. We will take the rest with you.",
-    facts: ["RCI-licensed therapists", "Online and in clinic", "Private by design"],
+    /** Three facts in columns under a hairline: the lead word, then the rest. */
+    facts: [
+      { lead: "RCI-licensed", rest: "therapists" },
+      { lead: "Online", rest: "and in clinic" },
+      { lead: "Private", rest: "by design" },
+    ],
   },
   title: "Welcome back",
   lead: "Sign in to book and manage your sessions.",

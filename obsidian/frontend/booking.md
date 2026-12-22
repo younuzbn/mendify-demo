@@ -30,8 +30,12 @@ crawler has nothing to read there. Decision: [[decisions-log]] ADR-0045.
 ## Sign in — `views/auth/`
 
 - **Layout:** the hill photo at dusk on the left with the line "The first step
-  is the hardest one…" and three fact pills; the form on paper on the right. On
-  a phone the hill is a short band above the form.
+  is the hardest one…" and, under a hairline, three facts in ruled columns
+  (bold lead word over a softer rest: RCI-licensed / therapists, Online / and
+  in clinic, Private / by design — `authData.panel.facts`); the form on paper
+  on the right. On a phone the hill is a short band above the form and now
+  carries the line too (`text-title-m`). **2026-12-22 (owner: the blurred
+  pills "look very AI"):** the glass pills were replaced by these columns.
 - **WhatsApp:** country code (India, UAE, Saudi, Qatar, UK, US/Canada, each with
   its digit count) and number → "Send code on WhatsApp" → six boxes drawn over
   one real input (`autocomplete="one-time-code"`, paste works). A wrong code

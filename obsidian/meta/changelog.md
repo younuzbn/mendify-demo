@@ -17,6 +17,8 @@ For *why* the conventions are what they are, see [[decisions-log]].
 ---
 
 ## 2026-12-22
+**Sign in: facts restyled.** The three blurred pill tags over the photo are now ruled columns under a hairline (bold lead word, softer rest), with the reassuring line shown on phones too. [[booking]]
+
 **Home experts on phones:** the years label reads “years” in full, not “yrs”. [[home-blocks]]
 
 **Home experts: photo and years in one capsule.** Each card's photo (left) and years of practice (right) now sit together in one white pill. [[home-blocks]]
