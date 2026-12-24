@@ -68,6 +68,69 @@ serves all 48 cards at rest. `check-motion` PASS (after the redesign too). axe: 
 (transient contrast samples only while the stack fades in). `qa:seo`: 0 FAIL / 0 WARN. Not
 yet opened on a real phone.
 
+## Card designs (review)
+
+> [!warning] Temporary (2026-12-24): remove once the owner picks a design.
+
+The owner asked for twelve card designs side by side, to choose one. They live in
+`views/find-therapist/cards/`: `shared.tsx` (the building blocks) and `designs.tsx`
+(`CARD_DESIGNS`). The directory shows design `i % 12` for card `i`, with no number on
+the cards; the **Card design (review)** select (copy in `findTherapistData.review`)
+names them and shows one design on every card.
+
+**Order** (grouped so a row of three holds designs of a like height): 01 Classic,
+02 Glass, 03 Print (big photos) · 04 Ink, 05 Portrait, 06 Side panel (stretch to fill)
+· 07 Ticket, 08 Colour band, 09 Ruled, 10 Big number, 11 Topics, 12 Slot band (compact).
+
+**What every card carries (owner, 2026-12-24, after mendify.in/find-a-therapist):**
+name · domain · experience ("5 yrs exp.") · qualification and languages · a **sliding
+list of what they help with** · voice intro · **View profile** · price per session with
+length ("₹1,200 · 60 min") · next open slot · **Book a session**. These are the points
+the live mendify.in card shows, plus the voice intro and slot the owner asked for.
+
+**Blocks** (`cards/shared.tsx`, client): `Identity` (three lines: name link · tomato
+"Domain · N yrs exp." · muted qualification · languages; each truncates) → `Services` →
+`Footer` (row 1: `Voice` + `ViewProfile`, equal halves; row 2 under a hairline: `Price`
+left, `Book` right). `Footer stack` stacks both rows for narrow columns (Side panel).
+Phone template for every design: a 96 px photo beside `Identity` + `Services`, then the
+`Footer`, so phone cards are 225–239 px at 375 × 812 and three show between the header
+and the tab bar.
+
+**Motion** (`cards/motion.tsx`, all springs):
+- `Services`: a marquee. Two copies of the list on a `w-max` track, a looping linear
+  `x` spring (≈2.6 s per item), `loop: !motionOff`, paused off screen
+  (IntersectionObserver) and while hovered or held. Edges fade with `mask-x-from-85%`.
+  The second copy is `aria-hidden`; under reduced motion it hides and the row scrolls
+  by hand.
+- `Voice`: play button + 28 vertical bars + a countdown from 0:30. While playing the
+  bars bounce (a looping `scaleY` wave, `loop: playing && !motionOff`) and fill from the
+  left as a 30 s progress spring runs; pausing keeps the place, the end resets. One
+  player at a time (a module-level stop). There is no audio file yet, on mendify.in
+  either, so it is a demo like the home's `VoiceLine`.
+- Press: every button and link dips to 0.95 on pointer-down and springs back
+  (`usePress`, tension 520 / friction 24). Hover stays a CSS transition (lift, border,
+  arrow nudge) on `duration-[var(--duration-fast)] ease-entrance`.
+
+> [!bug] Hydration: no animated colours, no float percents
+> The first voice build animated each bar's `backgroundColor` from `var(--muted)`.
+> react-spring resolves the variable to `rgba(…)` on the client while the server wrote
+> `var(--muted)`, so React flagged a mismatch on every bar. Bars now switch a class
+> (`bg-tomato` / `bg-muted`) from a `played` count kept in state. Heights are rounded
+> (`0.56 * 100` printed `56.00000000000001%` on the client).
+
+**Grid:** 1 column, 2 from lg (769 px), 3 from xl (1025 px). Rows stretch and the
+`Footer` sits on `mt-auto`, so voice rows and Book buttons line up across a row. At
+1440 × 900 the rows measure 612 / 607 / 331 / 406 px.
+
+**Checked (2026-12-24):** desktop 1440 × 900 and phone 375 × 812 in the dev browser
+(marquee moving, bars moving and filling, countdown, one player at a time); no console
+errors on a fresh load; `check-motion` against `next start` PASS for reduced motion,
+Googlebot and GPTBot (0 ms long tasks). Not yet opened on a real phone.
+
+**After the choice:** move the winner into `therapist-card.tsx` (or point the grid at
+it), delete `CARD_DESIGNS`, the picker and `findTherapistData.review`, keep
+`shared.tsx`, and update the "Therapist card" row above.
+
 ## Related
 
 [[home-blocks]] · [[robot-form]] · [[routing]] · [[seo-metadata]] · [[components/common|common]]

@@ -15,9 +15,9 @@ import {
   type TherapistKind,
 } from "@/data/mocks/therapists";
 
-import { TherapistCard } from "./therapist-card";
+import { CARD_DESIGNS } from "./cards/designs";
 
-const { filters: F, hero } = findTherapistData;
+const { filters: F, hero, review: R } = findTherapistData;
 const PAGE = 12;
 const STAGGER = 70;
 const EASE = "duration-[var(--duration-fast)] ease-entrance";
@@ -109,6 +109,8 @@ export const Directory = () => {
   const robot = useRobot();
   const [s, setS] = useState<State>(START);
   const [limit, setLimit] = useState(PAGE);
+  /** Review only: 0 = one of each design in turn, 1–12 = that design on every card. */
+  const [design, setDesign] = useState(0);
   const set = (patch: Partial<State>) => {
     setS((prev) => ({ ...prev, ...patch }));
     setLimit(PAGE);
@@ -215,6 +217,19 @@ export const Directory = () => {
         </div>
       </form>
 
+      {/* ⚠️ Review only — remove with the losing designs once one is chosen. */}
+      <div className="mt-6 flex max-w-xs">
+        <Pick
+          label={R.label}
+          value={design}
+          options={[
+            { value: 0, label: R.mixed },
+            ...CARD_DESIGNS.map((d) => ({ value: d.id, label: R.design(d.id, d.name) })),
+          ]}
+          onChange={setDesign}
+        />
+      </div>
+
       {list.length === 0 ? (
         <div className="mt-stack flex flex-col items-start gap-4 rounded-card border border-line bg-background p-8">
           <h3 className="m-0 font-sans text-title-m font-semibold">
@@ -238,18 +253,21 @@ export const Directory = () => {
         <RevealGroup
           as="ul"
           threshold={0.02}
-          className="mt-stack grid list-none grid-cols-1 gap-gutter p-0 lg:grid-cols-2"
+          className="mt-stack grid list-none grid-cols-1 gap-gutter p-0 lg:grid-cols-2 xl:grid-cols-3"
         >
-          {shown.map((x, i) => (
-            <RevealItem
-              key={x.profileHref}
-              as="li"
-              delay={(i % 2) * STAGGER}
-              className="min-w-0"
-            >
-              <TherapistCard therapist={x} />
-            </RevealItem>
-          ))}
+          {shown.map((x, i) => {
+            const d = CARD_DESIGNS[design ? design - 1 : i % CARD_DESIGNS.length];
+            return (
+              <RevealItem
+                key={x.profileHref}
+                as="li"
+                delay={(i % 3) * STAGGER}
+                className="min-w-0"
+              >
+                <d.Card therapist={x} />
+              </RevealItem>
+            );
+          })}
         </RevealGroup>
       )}
 

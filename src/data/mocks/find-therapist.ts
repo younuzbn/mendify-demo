@@ -35,6 +35,18 @@ export const findTherapistData = {
     languages: "Languages",
     helps: "Helps with",
     more: (n: number) => `+${n} more`,
+    experience: (n: number) => `${n} ${n === 1 ? "yr" : "yrs"} experience`,
+    viewProfile: "View profile",
+    perSession: "/ session",
+    nextLabel: "Next available",
+    feeLabel: "Per session",
+    practice: "years of practice",
+  },
+  /** ⚠️ Review only: the card-design picker above the grid. Remove once a design is chosen. */
+  review: {
+    label: "Card design (review)",
+    mixed: "One of each (01–12)",
+    design: (id: number, name: string) => `${String(id).padStart(2, "0")} · ${name}`,
   },
   filters: {
     title: "Who would you like to talk to?",

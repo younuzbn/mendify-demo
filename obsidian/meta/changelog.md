@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-19
+updated: 2026-12-24
 ---
 
 # Changelog
@@ -15,6 +15,17 @@ remembering. Routine commits do not need an entry.
 For *why* the conventions are what they are, see [[decisions-log]].
 
 ---
+
+## 2026-12-24
+**Find a therapist cards rebuilt on mendify.in's card.** All 12 designs now carry the live card's points (qualification and languages, a sliding "helps with" marquee) plus a voice intro whose bars bounce and fill while it plays, and every button dips on press. Bar colours are classes, not animated values, which fixed a hydration mismatch. `check-motion` PASS. [[find-therapist]]
+
+**Find a therapist cards: alignment and finish pass.** All 12 designs are rebuilt from one set of blocks (name + domain · experience, a ruled next-slot / per-session table, the voice intro, two equal 40 px buttons) with one padding and gap. Rows stretch and the lower block is pinned to the foot, so tables and buttons line up across each row. Coloured tags, mono caps labels and the Polaroid tilt are gone, and the designs are reordered so cards of a like height share a row (Glass stays 02). [[find-therapist]]
+
+**Find a therapist card 02 redesigned as “Glass”.** The dark wash over the photo is gone: the photo stays clear and the facts and buttons sit on frosted paper glass in dark text (side panel and bottom bar on phones, one panel at the foot on wider screens). [[find-therapist]]
+
+**Find a therapist cards: same facts on every design, no number labels.** All 12 candidate designs now show name, domain, experience, the voice intro, View profile, the fee per session, the next slot and Book a session. The design number labels are gone (the review select still names them). On phones the voice intro is a round play button beside the two buttons, keeping each card 143–216 px so three show at once. [[find-therapist]]
+
+**Find a therapist: 12 candidate card designs (review).** The directory grid is now 1 / 2 / 3 columns (md 561, xl 1025), each card keeps its natural height, and the first twelve cards each show a different design (01 Classic … 12 Slot band, in `views/find-therapist/cards/`) with a numbered label. A “Card design (review)” select above the grid shows any one design on every card. Every design is a short row on a phone (115–189 px at 375 px), so three or more show at once. The old `therapist-card.tsx` is unused until a design is chosen; then delete the picker, the labels and the losing designs. Home page untouched. [[find-therapist]]
 
 ## 2026-12-22
 **Sign in: facts restyled.** The three blurred pill tags over the photo are now ruled columns under a hairline (bold lead word, softer rest), with the reassuring line shown on phones too. [[booking]]
